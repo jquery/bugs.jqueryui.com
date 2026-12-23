@@ -139,7 +139,67 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff"><span class="token coord">39a40</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 		this._load();
+</span><span class="token coord">303a305,349</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 	
+<span class="token prefix inserted">></span> 	_save:function(){
+<span class="token prefix inserted">></span> 		if(!this.options.history || !$.cookie){
+<span class="token prefix inserted">></span> 			return;
+<span class="token prefix inserted">></span> 		}
+<span class="token prefix inserted">></span> 		
+<span class="token prefix inserted">></span> 		var p;
+<span class="token prefix inserted">></span> 		if(typeof(this.options.position)=='string'){
+<span class="token prefix inserted">></span> 			p=this.options.position;
+<span class="token prefix inserted">></span> 		}else{
+<span class="token prefix inserted">></span> 			p=this.options.position[0]+','+this.options.position[1];
+<span class="token prefix inserted">></span> 		}
+<span class="token prefix inserted">></span> 		$.cookie('dialog'+this.element.attr('id'), p+';'+this.options.width+','+this.options.height, this.options.history)
+<span class="token prefix inserted">></span> 	},
+<span class="token prefix inserted">></span> 	
+<span class="token prefix inserted">></span> 	_load:function(){
+<span class="token prefix inserted">></span> 		if(!this.options.history || !$.cookie){
+<span class="token prefix inserted">></span> 			return;
+<span class="token prefix inserted">></span> 		}
+<span class="token prefix inserted">></span> 		
+<span class="token prefix inserted">></span> 		var settings;
+<span class="token prefix inserted">></span> 		if(settings=$.cookie('dialog'+this.element.attr('id'))){
+<span class="token prefix inserted">></span> 			settings=settings.split(';');
+<span class="token prefix inserted">></span> 			var p=settings[1].split(',');
+<span class="token prefix inserted">></span> 			
+<span class="token prefix inserted">></span> 			if(p[0]!='auto'){
+<span class="token prefix inserted">></span> 				p[0]=1*p[0];
+<span class="token prefix inserted">></span> 			}
+<span class="token prefix inserted">></span> 			this.options.width=p[0];
+<span class="token prefix inserted">></span> 			
+<span class="token prefix inserted">></span> 			if(p[1]!='auto'){
+<span class="token prefix inserted">></span> 				p[1]=1*p[1];
+<span class="token prefix inserted">></span> 			}
+<span class="token prefix inserted">></span> 			this.options.height=p[1];
+<span class="token prefix inserted">></span> 			
+<span class="token prefix inserted">></span> 			p=settings[0].split(',');
+<span class="token prefix inserted">></span> 			if(!p.length>1){
+<span class="token prefix inserted">></span> 				this.options.position=settings[0];
+<span class="token prefix inserted">></span> 			}else{
+<span class="token prefix inserted">></span> 				this.options.position=new Array();
+<span class="token prefix inserted">></span> 				this.options.position[0]=1*p[0];
+<span class="token prefix inserted">></span> 				this.options.position[1]=1*p[1];
+<span class="token prefix inserted">></span> 			}
+<span class="token prefix inserted">></span> 		}
+<span class="token prefix inserted">></span> 	},
+</span><span class="token coord">323a370,372</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 				options.position = new Array();
+<span class="token prefix inserted">></span> 				options.position[0]=arguments[1].position.left;
+<span class="token prefix inserted">></span> 				options.position[1]=arguments[1].position.top;
+</span><span class="token coord">325a375</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 				self._save();
+</span><span class="token coord">358a409</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 				self._save();
+</span><span class="token coord">519c570,571</span>
+<span class="token deleted-arrow deleted"><span class="token prefix deleted"><</span> 		zIndex: 1000
+</span><span class="token coord">---</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 		zIndex: 1000,
+<span class="token prefix inserted">></span> 		history:false</span></code></pre>
     </div>
   
 

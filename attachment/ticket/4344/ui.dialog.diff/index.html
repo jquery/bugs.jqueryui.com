@@ -137,7 +137,70 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui/ui.dialog.js
+===================================================================
+<span class="token coord">--- ui/ui.dialog.js	(revision 2482)</span>
+<span class="token coord">+++ ui/ui.dialog.js	(working copy)</span>
+<span class="token coord">@@ -284,14 +284,27 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		(typeof buttons == 'object' &amp;&amp; buttons !== null &amp;&amp;
+<span class="token prefix unchanged"> </span>			$.each(buttons, function() { return !(hasButtons = true); }));
+<span class="token prefix unchanged"> </span>		if (hasButtons) {
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			$.each(buttons, function(name, fn) {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			$.each(buttons, function(name, options) {
+<span class="token prefix inserted">+</span>				//check for legacy click callbacks
+<span class="token prefix inserted">+</span>				if($.isFunction(options)) {
+<span class="token prefix inserted">+</span>				    options = {click: options}
+<span class="token prefix inserted">+</span>				} 
+<span class="token prefix inserted">+</span>				
+<span class="token prefix inserted">+</span>				var o = $.extend({}, $.ui.dialog.defaults.buttonOptions, options);
+<span class="token prefix inserted">+</span>				var classes = 'ui-state-default';
+<span class="token prefix inserted">+</span>				if(o.priority) {
+<span class="token prefix inserted">+</span>				    classes += ' ui-priority-'+o.priority;
+<span class="token prefix inserted">+</span>				}
+<span class="token prefix inserted">+</span>				if(o.disabled) {
+<span class="token prefix inserted">+</span>				    classes += ' ui-state-disabled';
+<span class="token prefix inserted">+</span>				}
+<span class="token prefix inserted">+</span>				classes += ' '+o.classes;
+<span class="token prefix inserted">+</span>				
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				$('&lt;button type="button">&lt;/button>')
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>					.addClass(
+<span class="token prefix deleted">-</span>						'ui-state-default ' +
+<span class="token prefix deleted">-</span>						'ui-corner-all'
+<span class="token prefix deleted">-</span>					)
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>					.addClass(classes)
+<span class="token prefix inserted">+</span>					.attr('id', o.id)
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>					.text(name)
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>					.click(function() { fn.apply(self.element[0], arguments); })
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>					.click(function() { o.click.apply(self.element[0], arguments); })
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>					.hover(
+<span class="token prefix unchanged"> </span>						function() {
+<span class="token prefix unchanged"> </span>							$(this).addClass('ui-state-hover');
+</span><span class="token coord">@@ -305,8 +318,8 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>					})
+<span class="token prefix unchanged"> </span>					.blur(function() {
+<span class="token prefix unchanged"> </span>						$(this).removeClass('ui-state-focus');
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>					})
+<span class="token prefix deleted">-</span>					.appendTo(uiDialogButtonPane);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>					}).appendTo(uiDialogButtonPane);
+<span class="token prefix inserted">+</span>					
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			});
+<span class="token prefix unchanged"> </span>			uiDialogButtonPane.appendTo(self.uiDialog);
+<span class="token prefix unchanged"> </span>		}
+</span><span class="token coord">@@ -529,7 +542,13 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		stack: true,
+<span class="token prefix unchanged"> </span>		title: '',
+<span class="token prefix unchanged"> </span>		width: 300,
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		zIndex: 1000
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		zIndex: 1000,
+<span class="token prefix inserted">+</span>		buttonOptions: {
+<span class="token prefix inserted">+</span>			disabled: false,
+<span class="token prefix inserted">+</span>			id: '',
+<span class="token prefix inserted">+</span>			classes: 'ui-corner-all',
+<span class="token prefix inserted">+</span>			click: function() {}
+<span class="token prefix inserted">+</span>		}
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>	uuid: 0,</span></code></pre>
     </div>
   
 

@@ -139,7 +139,10 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-patch" tabindex="0"><code class="language-patch"></code></pre>
+      <pre class="language-patch" tabindex="0"><code class="language-patch">572c572
+< 			if (inst.input[0].type != 'hidden')
+---
+> 			if (inst.input[0].type != 'hidden' && inst.input[0].disabled == false && $(inst.input[0]).is(":visible") == true)</code></pre>
     </div>
   
 

@@ -209,7 +209,7 @@
   </table>
   <div class="ticket-info-bottom">
     <h5 class="ticket-description-title">Description</h5>
-    <div class="ticket-description"><p>When an accordion in jQuery UI 1.10.2 is in a fully collapsed state (i.e. no panels are open, 'collapsible' is true and 'active' is false), calling 'refresh' on the accordion will fire the 'activate' event on the first panel in the accordion even though the panel was not clicked or selected, causing that panel to open. </p><p>A demo of the bug is at <a href="http://jsfiddle.net/3dsxK/" class="ext-link"><span class="icon"></span><a href="http://jsfiddle.net/3dsxK/" class="ext-link"><span class="icon"></span>http://jsfiddle.net/3dsxK/</a></a></p><p>The reason is a missing 'else' in jquery.ui.accordion.js on line 226.</p><p>This is wrong:</p><p>} if ( options.active === false ) {</p><p>This is right:</p><p>} else if ( options.active === false ) {</p></div>
+    <div class="ticket-description"><p>When an accordion in jQuery UI 1.10.2 is in a fully collapsed state (i.e. no panels are open, 'collapsible' is true and 'active' is false), calling 'refresh' on the accordion will fire the 'activate' event on the first panel in the accordion even though the panel was not clicked or selected, causing that panel to open. </p><p>A demo of the bug is at <a href="http://jsfiddle.net/3dsxK/" class="ext-link"><span class="icon"></span></a><a href="http://jsfiddle.net/3dsxK/" class="ext-link"><span class="icon"></span>http://jsfiddle.net/3dsxK/</a></p><p>The reason is a missing 'else' in jquery.ui.accordion.js on line 226.</p><p>This is wrong:</p><p>} if ( options.active === false ) {</p><p>This is right:</p><p>} else if ( options.active === false ) {</p></div>
   </div>
 </div>
 

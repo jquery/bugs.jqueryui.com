@@ -137,7 +137,19 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui.tabs.js
+===================================================================
+<span class="token coord">--- ui.tabs.js	(revision 2500)</span>
+<span class="token coord">+++ ui.tabs.js	(working copy)</span>
+<span class="token coord">@@ -71,7 +71,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>	_tabify: function(init) {
+<span class="token prefix unchanged"> </span>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		this.list = this.element.children('ul:first');
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		this.list = this.element.children('ol:first,ul:first').eq(0);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		this.lis = $('li:has(a[href])', this.list);
+<span class="token prefix unchanged"> </span>		this.anchors = this.lis.map(function() { return $('a', this)[0]; });
+<span class="token prefix unchanged"> </span>		this.panels = $([]);</span></code></pre>
     </div>
   
 

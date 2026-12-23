@@ -137,7 +137,20 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: build/build.xml
+===================================================================
+<span class="token coord">--- build/build.xml	(revision 3476)</span>
+<span class="token coord">+++ build/build.xml	(working copy)</span>
+<span class="token coord">@@ -59,8 +59,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		&lt;for param="file">
+<span class="token prefix unchanged"> </span>			&lt;path>&lt;fileset dir="${dist.dir}/ui/minified/" includes="*.js" />&lt;/path>
+<span class="token prefix unchanged"> </span>			&lt;sequential>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				&lt;basename file="@{file}" property="target" />
+<span class="token prefix deleted">-</span>				&lt;propertyregex override="yes" property="target" input="${target}" regexp="(.+)\.min\.js$" replace="\1"/>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				&lt;propertyregex override="yes" property="target" input="@{file}" regexp=".*[\\/](.+)\.min\.js$" replace="\1"/>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				&lt;concat destfile="${dist.dir}/ui-headered/${target}.min.js">
+<span class="token prefix unchanged"> </span>					&lt;header file="${dist.dir}/headers/${target}.js" />
+<span class="token prefix unchanged"> </span>					&lt;fileset file="@{file}" /></span></code></pre>
     </div>
   
 

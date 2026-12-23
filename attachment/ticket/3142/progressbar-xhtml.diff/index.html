@@ -137,7 +137,28 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui.progressbar.js
+===================================================================
+<span class="token coord">--- ui.progressbar.js	(revision 498)</span>
+<span class="token coord">+++ ui.progressbar.js	(working copy)</span>
+<span class="token coord">@@ -27,14 +27,14 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>			rangeValue: 0,
+<span class="token prefix unchanged"> </span>			threads: {},
+<span class="token prefix unchanged"> </span>			
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			wrapper: $("&lt;div class='ui-progressbar-wrap'>&lt;/div>"),
+<span class="token prefix deleted">-</span>			bar: $("&lt;div class='ui-progressbar-bar ui-hidden'>&lt;/div>").css({
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			wrapper: $('&lt;div class="ui-progressbar-wrap">&lt;/div>'),
+<span class="token prefix inserted">+</span>			bar: $('&lt;div class="ui-progressbar-bar ui-hidden">&lt;/div>').css({
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				width: '0px', overflow: 'hidden', zIndex: 100
+<span class="token prefix unchanged"> </span>			}),
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			textElement: $("&lt;div class='ui-progressbar-text'>&lt;/div>").html(text).css({
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			textElement: $('&lt;div class="ui-progressbar-text">&lt;/div>').html(text).css({
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				width: '0px', overflow: 'hidden'
+<span class="token prefix unchanged"> </span>			}),
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			textBg: $("&lt;div class='ui-progressbar-text ui-progressbar-text-back'>&lt;/div>").html(text).css({
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			textBg: $('&lt;div class="ui-progressbar-text ui-progressbar-text-back">&lt;/div>').html(text).css({
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>					width: this.element.css('width')
+<span class="token prefix unchanged"> </span>			})</span></code></pre>
     </div>
   
 

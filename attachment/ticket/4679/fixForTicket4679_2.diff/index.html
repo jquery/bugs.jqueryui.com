@@ -139,7 +139,28 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui/ui.dialog.js
+===================================================================
+<span class="token coord">--- ui/ui.dialog.js	(revision 2935)</span>
+<span class="token coord">+++ ui/ui.dialog.js	(working copy)</span>
+<span class="token coord">@@ -308,6 +308,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	_makeDraggable: function() {
+<span class="token prefix unchanged"> </span>		var self = this,
+<span class="token prefix unchanged"> </span>			options = self.options,
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			doc = $(document),
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			heightBeforeDrag;
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		self.uiDialog.draggable({
+</span><span class="token coord">@@ -322,7 +323,8 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>			drag: function(event) {
+<span class="token prefix unchanged"> </span>				self._trigger('drag', event);
+<span class="token prefix unchanged"> </span>			},
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			stop: function(event) {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			stop: function(event, ui) {
+<span class="token prefix inserted">+</span>				options.position = [ui.position.left - doc.scrollLeft(), ui.position.top - doc.scrollTop()];
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				$(this).removeClass("ui-dialog-dragging").height(heightBeforeDrag);
+<span class="token prefix unchanged"> </span>				self._trigger('dragStop', event);
+<span class="token prefix unchanged"> </span>				$.ui.dialog.overlay.resize();</span></code></pre>
     </div>
   
 

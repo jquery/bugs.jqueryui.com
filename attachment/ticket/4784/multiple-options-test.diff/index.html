@@ -139,7 +139,37 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: tests/unit/core/core.js
+===================================================================
+<span class="token coord">--- tests/unit/core/core.js	(revision 3071)</span>
+<span class="token coord">+++ tests/unit/core/core.js	(working copy)</span>
+<span class="token coord">@@ -57,4 +57,26 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	equals($('#zIndexAutoNoParent').zIndex(), 0, 'zIndex never explicitly set in hierarchy');
+<span class="token prefix unchanged"> </span>});
+<span class="token prefix unchanged"> </span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>test('widget factory, merge multiple option arguments', function() {
+<span class="token prefix inserted">+</span>	expect(1);
+<span class="token prefix inserted">+</span>	$.widget("ui.widgetTest", {
+<span class="token prefix inserted">+</span>		_init: function() {
+<span class="token prefix inserted">+</span>			same(this.options, {
+<span class="token prefix inserted">+</span>				disabled: false,
+<span class="token prefix inserted">+</span>				option1: "value1",
+<span class="token prefix inserted">+</span>				option2: "value2",
+<span class="token prefix inserted">+</span>				option3: "value3"
+<span class="token prefix inserted">+</span>			});
+<span class="token prefix inserted">+</span>		}
+<span class="token prefix inserted">+</span>	});
+<span class="token prefix inserted">+</span>	$("#main > :first").widgetTest({
+<span class="token prefix inserted">+</span>		option1: "valuex",
+<span class="token prefix inserted">+</span>		option2: "valuex",
+<span class="token prefix inserted">+</span>		option3: "value3"
+<span class="token prefix inserted">+</span>	}, {
+<span class="token prefix inserted">+</span>		option1: "value1",
+<span class="token prefix inserted">+</span>		option2: "value2"
+<span class="token prefix inserted">+</span>	});
+<span class="token prefix inserted">+</span>});
+<span class="token prefix inserted">+</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>})(jQuery);</span></code></pre>
     </div>
   
 

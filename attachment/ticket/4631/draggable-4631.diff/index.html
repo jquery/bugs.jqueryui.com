@@ -139,7 +139,91 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff"><span class="token coord">--- /Users/chaffee/downloads/jquery-ui-1/development-bundle/ui/ui.draggable.js	2009-06-04 05:15:36.000000000 -0700</span>
+<span class="token coord">+++ ui.draggable.js	2009-09-25 17:03:19.000000000 -0700</span>
+<span class="token coord">@@ -292,20 +292,20 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		if(!pos) pos = this.position;
+<span class="token prefix unchanged"> </span>		var mod = d == "absolute" ? 1 : -1;
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		var o = this.options, scroll = this.cssPosition == 'absolute' &amp;&amp; !(this.scrollParent[0] != document &amp;&amp; $.ui.contains(this.scrollParent[0], this.offsetParent[0])) ? this.offsetParent : this.scrollParent, scrollIsRootNode = (/(html|body)/i).test(scroll[0].tagName);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		var o = this.options, scroll = this.cssPosition == 'absolute' &amp;&amp; !(this.scrollParent[0] != document &amp;&amp; $.ui.contains(this.scrollParent[0], this.offsetParent[0])) ? this.offsetParent : this.scrollParent;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		return {
+<span class="token prefix unchanged"> </span>			top: (
+<span class="token prefix unchanged"> </span>				pos.top																	// The absolute mouse position
+<span class="token prefix unchanged"> </span>				+ this.offset.relative.top * mod										// Only for relative positioned nodes: Relative offset from element to offset parent
+<span class="token prefix unchanged"> </span>				+ this.offset.parent.top * mod											// The offsetParent's offset without borders (offset + border)
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				- ($.browser.safari &amp;&amp; this.cssPosition == 'fixed' ? 0 : ( this.cssPosition == 'fixed' ? -this.scrollParent.scrollTop() : ( scrollIsRootNode ? 0 : scroll.scrollTop() ) ) * mod)
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				- (this._extraY(scroll) * mod)
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			),
+<span class="token prefix unchanged"> </span>			left: (
+<span class="token prefix unchanged"> </span>				pos.left																// The absolute mouse position
+<span class="token prefix unchanged"> </span>				+ this.offset.relative.left * mod										// Only for relative positioned nodes: Relative offset from element to offset parent
+<span class="token prefix unchanged"> </span>				+ this.offset.parent.left * mod											// The offsetParent's offset without borders (offset + border)
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				- ($.browser.safari &amp;&amp; this.cssPosition == 'fixed' ? 0 : ( this.cssPosition == 'fixed' ? -this.scrollParent.scrollLeft() : scrollIsRootNode ? 0 : scroll.scrollLeft() ) * mod)
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				- (this._extraX(scroll) * mod)
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			)
+<span class="token prefix unchanged"> </span>		};
+<span class="token prefix unchanged"> </span>
+</span><span class="token coord">@@ -313,7 +313,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>	_generatePosition: function(event) {
+<span class="token prefix unchanged"> </span>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		var o = this.options, scroll = this.cssPosition == 'absolute' &amp;&amp; !(this.scrollParent[0] != document &amp;&amp; $.ui.contains(this.scrollParent[0], this.offsetParent[0])) ? this.offsetParent : this.scrollParent, scrollIsRootNode = (/(html|body)/i).test(scroll[0].tagName);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		var o = this.options, scroll = this.cssPosition == 'absolute' &amp;&amp; !(this.scrollParent[0] != document &amp;&amp; $.ui.contains(this.scrollParent[0], this.offsetParent[0])) ? this.offsetParent : this.scrollParent;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		// This is another very weird special case that only happens for relative elements:
+<span class="token prefix unchanged"> </span>		// 1. If the css position is relative
+</span><span class="token coord">@@ -356,19 +356,47 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>				- this.offset.click.top													// Click offset (relative to the element)
+<span class="token prefix unchanged"> </span>				- this.offset.relative.top												// Only for relative positioned nodes: Relative offset from element to offset parent
+<span class="token prefix unchanged"> </span>				- this.offset.parent.top												// The offsetParent's offset without borders (offset + border)
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				+ ($.browser.safari &amp;&amp; this.cssPosition == 'fixed' ? 0 : ( this.cssPosition == 'fixed' ? -this.scrollParent.scrollTop() : ( scrollIsRootNode ? 0 : scroll.scrollTop() ) ))
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				+ this._extraY(scroll)
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			),
+<span class="token prefix unchanged"> </span>			left: (
+<span class="token prefix unchanged"> </span>				pageX																// The absolute mouse position
+<span class="token prefix unchanged"> </span>				- this.offset.click.left												// Click offset (relative to the element)
+<span class="token prefix unchanged"> </span>				- this.offset.relative.left												// Only for relative positioned nodes: Relative offset from element to offset parent
+<span class="token prefix unchanged"> </span>				- this.offset.parent.left												// The offsetParent's offset without borders (offset + border)
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				+ ($.browser.safari &amp;&amp; this.cssPosition == 'fixed' ? 0 : ( this.cssPosition == 'fixed' ? -this.scrollParent.scrollLeft() : scrollIsRootNode ? 0 : scroll.scrollLeft() ))
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				+ this._extraX(scroll)
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			)
+<span class="token prefix unchanged"> </span>		};
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	_extraY: function(scroll) {
+<span class="token prefix inserted">+</span>	  scrollIsRootNode = (/(html|body)/i).test(scroll[0].tagName);
+<span class="token prefix inserted">+</span>	  if (this._needsSafariFixedWorkaround())
+<span class="token prefix inserted">+</span>	    return 0;
+<span class="token prefix inserted">+</span>	  else if (this.cssPosition == 'fixed')
+<span class="token prefix inserted">+</span>	    return -this.scrollParent.scrollTop();
+<span class="token prefix inserted">+</span>	  else if (scrollIsRootNode)
+<span class="token prefix inserted">+</span>	    return 0;
+<span class="token prefix inserted">+</span>	  else
+<span class="token prefix inserted">+</span>	    return scroll.scrollTop();
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>	
+<span class="token prefix inserted">+</span>	_extraX: function(scroll) {
+<span class="token prefix inserted">+</span>	  scrollIsRootNode = (/(html|body)/i).test(scroll[0].tagName);
+<span class="token prefix inserted">+</span>    if (this._needsSafariFixedWorkaround())
+<span class="token prefix inserted">+</span>      return 0;
+<span class="token prefix inserted">+</span>    else if (this.cssPosition == 'fixed')
+<span class="token prefix inserted">+</span>      return -this.scrollParent.scrollLeft();
+<span class="token prefix inserted">+</span>    else if (scrollIsRootNode)
+<span class="token prefix inserted">+</span>      return 0;
+<span class="token prefix inserted">+</span>    else 
+<span class="token prefix inserted">+</span>      return scroll.scrollLeft();
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>	
+<span class="token prefix inserted">+</span>	_needsSafariFixedWorkaround: function() {
+<span class="token prefix inserted">+</span>	  return $.browser.safari &amp;&amp; $.browser.version &lt; 526 &amp;&amp; this.cssPosition == 'fixed';
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>	
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	_clear: function() {
+<span class="token prefix unchanged"> </span>		this.helper.removeClass("ui-draggable-dragging");
+<span class="token prefix unchanged"> </span>		if(this.helper[0] != this.element[0] &amp;&amp; !this.cancelHelperRemoval) this.helper.remove();</span></code></pre>
     </div>
   
 

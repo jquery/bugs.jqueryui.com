@@ -139,7 +139,41 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff"><span class="token coord">--- ui.datepicker.js.org	2009-03-20 23:44:27.000000000 +0000</span>
+<span class="token coord">+++ ui.datepicker.js	2009-03-21 00:11:28.000000000 +0000</span>
+<span class="token coord">@@ -77,6 +77,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		showOtherMonths: false, // True to show dates in other months, false to leave blank
+<span class="token prefix unchanged"> </span>		calculateWeek: this.iso8601Week, // How to calculate the week of the year,
+<span class="token prefix unchanged"> </span>			// takes a Date and returns the number of the week for it
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		showWeekNumbers: false, // True to show week numbers
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		shortYearCutoff: '+10', // Short year values &lt; this are in the current century,
+<span class="token prefix unchanged"> </span>			// > this are in the previous century,
+<span class="token prefix unchanged"> </span>			// string value starting with '+' for current year + value
+</span><span class="token coord">@@ -1321,6 +1322,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		var beforeShowDay = this._get(inst, 'beforeShowDay');
+<span class="token prefix unchanged"> </span>		var showOtherMonths = this._get(inst, 'showOtherMonths');
+<span class="token prefix unchanged"> </span>		var calculateWeek = this._get(inst, 'calculateWeek') || this.iso8601Week;
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		var showWeek = this._get(inst, 'showWeekNumbers');
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		var endDate = inst.endDay ? this._daylightSavingAdjust(
+<span class="token prefix unchanged"> </span>			new Date(inst.endYear, inst.endMonth, inst.endDay)) : currentDate;
+<span class="token prefix unchanged"> </span>		var defaultDate = this._getDefaultDate(inst);
+</span><span class="token coord">@@ -1347,7 +1349,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>					selectedDate, row > 0 || col > 0, monthNames, monthNamesShort) + // draw month headers
+<span class="token prefix unchanged"> </span>					'&lt;/div>&lt;table class="ui-datepicker-calendar">&lt;thead>' +
+<span class="token prefix unchanged"> </span>					'&lt;tr>';
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				var thead = '';
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				var thead = showWeek ? '&lt;th>&lt;span title="Week number">w&lt;/span>&lt;/th>' : '';
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				for (var dow = 0; dow &lt; 7; dow++) { // days of the week
+<span class="token prefix unchanged"> </span>					var day = (dow + firstDay) % 7;
+<span class="token prefix unchanged"> </span>					thead += '&lt;th' + ((dow + firstDay + 6) % 7 >= 5 ? ' class="ui-datepicker-week-end"' : '') + '>' +
+</span><span class="token coord">@@ -1362,6 +1364,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>				var printDate = this._daylightSavingAdjust(new Date(drawYear, drawMonth, 1 - leadDays));
+<span class="token prefix unchanged"> </span>				for (var dRow = 0; dRow &lt; numRows; dRow++) { // create date picker rows
+<span class="token prefix unchanged"> </span>					calender += '&lt;tr>';
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>					if (showWeek) calender += '&lt;td>&lt;span>' + calculateWeek(printDate) + '&lt;/span>&lt;/td>';
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>					var tbody = '';
+<span class="token prefix unchanged"> </span>					for (var dow = 0; dow &lt; 7; dow++) { // create date picker days
+<span class="token prefix unchanged"> </span>						var daySettings = (beforeShowDay ?</span></code></pre>
     </div>
   
 

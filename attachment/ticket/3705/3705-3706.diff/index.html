@@ -139,7 +139,59 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: trunk/themes/base/ui.accordion.css
+===================================================================
+<span class="token coord">--- trunk/themes/base/ui.accordion.css	���汾 1535��</span>
+<span class="token coord">+++ trunk/themes/base/ui.accordion.css	������������</span>
+<span class="token coord">@@ -2,7 +2,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>----------------------------------*/
+<span class="token prefix unchanged"> </span>.ui-accordion-group {margin-bottom: 1px;}
+<span class="token prefix unchanged"> </span>.ui-accordion-header { cursor: pointer; position: relative;  }
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>.selected .ui-accordion-header { border-bottom: 0; }
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>.ui-accordion-selected .ui-accordion-header { border-bottom: 0; }
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>.ui-accordion .ui-icon { position: absolute; left: .5em; top: 50%; margin-top: -8px; }
+<span class="token prefix unchanged"> </span>.ui-accordion-header a { display: block; font-size: 1em; padding: .5em .5em .5em 2.2em; }
+<span class="token prefix unchanged"> </span>.ui-accordion-content-wrap { border-top: 0; margin-top: -1px; position: relative; top: 1px; }
+</span>Index: trunk/ui/ui.accordion.js
+===================================================================
+<span class="token coord">--- trunk/ui/ui.accordion.js	���汾 1535��</span>
+<span class="token coord">+++ trunk/ui/ui.accordion.js	������������</span>
+<span class="token coord">@@ -24,7 +24,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>					options.active = current;
+<span class="token prefix unchanged"> </span>				} else {
+<span class="token prefix unchanged"> </span>					options.active = current.parent().parent().prev();
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>					current.addClass("current");
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>					current.addClass("ui-accordion-current");
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				}
+<span class="token prefix unchanged"> </span>			}
+<span class="token prefix unchanged"> </span>		}
+</span><span class="token coord">@@ -38,7 +38,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		headers.next().wrap("&lt;div>&lt;/div>").addClass("ui-accordion-content").parent().addClass("ui-accordion-content-wrap ui-helper-reset ui-widget-content ui-corner-bottom");
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		var active = options.active = findActive(headers, options.active).toggleClass("ui-state-default").toggleClass("ui-state-active").toggleClass("ui-corner-all").toggleClass("ui-corner-top");
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		active.parent().addClass("selected");
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		active.parent().addClass(options.selectedClass);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		$("&lt;span/>").addClass("ui-icon " + this.options.icons.header).prependTo(headers);
+<span class="token prefix unchanged"> </span>		active.find(".ui-icon").toggleClass(this.options.icons.header).toggleClass(this.options.icons.headerSelected);
+<span class="token prefix unchanged"> </span>
+</span><span class="token coord">@@ -86,7 +86,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	destroy: function() {
+<span class="token prefix unchanged"> </span>		this.element.removeClass("ui-accordion ui-widget ui-helper-reset").removeAttr("role").unbind(".accordion");
+<span class="token prefix unchanged"> </span>		$.removeData(this.element[0], "accordion");
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		var groups = this.element.children().removeClass("ui-accordion-group selected");
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		var groups = this.element.children().removeClass("ui-accordion-group "+ this.options.selectedClass);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		var headers = this.options.headers.unbind(".accordion").removeClass("ui-accordion-header ui-helper-reset ui-state-default ui-corner-all ui-state-active ui-corner-top")
+<span class="token prefix unchanged"> </span>			.removeAttr("role").removeAttr("aria-expanded").removeAttr("tabindex");
+<span class="token prefix unchanged"> </span>		headers.find("a").removeAttr("tabindex");
+</span><span class="token coord">@@ -354,7 +354,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>			return this.href.toLowerCase() == location.href.toLowerCase();
+<span class="token prefix unchanged"> </span>		},
+<span class="token prefix unchanged"> </span>		running: 0,
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		selectedClass: "selected"
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		selectedClass: "ui-accordion-selected"
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>	animations: {
+<span class="token prefix unchanged"> </span>		slide: function(options, additions) {</span></code></pre>
     </div>
   
 

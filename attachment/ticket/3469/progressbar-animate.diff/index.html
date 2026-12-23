@@ -139,7 +139,29 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff"><span class="token coord">20c20</span>
+<span class="token deleted-arrow deleted"><span class="token prefix deleted"><</span> 			options = $.extend({"speed": 'slow'}, this.options);
+</span><span class="token coord">---</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 			options = this.options;
+</span><span class="token coord">36c36</span>
+<span class="token deleted-arrow deleted"><span class="token prefix deleted"><</span> 		this._refreshValue(false);
+</span><span class="token coord">---</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 		this._refreshValue();
+</span><span class="token coord">70c70</span>
+<span class="token deleted-arrow deleted"><span class="token prefix deleted"><</span> 				this._refreshValue(true);
+</span><span class="token coord">---</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 				this._refreshValue();
+</span><span class="token coord">98c98</span>
+<span class="token deleted-arrow deleted"><span class="token prefix deleted"><</span> 	_refreshValue: function(animate) {
+</span><span class="token coord">---</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 	_refreshValue: function() {
+</span><span class="token coord">101,102c101</span>
+<span class="token deleted-arrow deleted"><span class="token prefix deleted"><</span> 		animate &amp;&amp; this.options.easing &amp;&amp; this.valueDiv.animate({'width': value + '%'}, this.options.speed, this.options.easing) ||
+<span class="token prefix deleted"><</span> 			this.valueDiv.width(value + '%');
+</span><span class="token coord">---</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 		this.valueDiv.width(value + '%');
+</span><span class="token coord">104d102</span>
+<span class="token deleted-arrow deleted"><span class="token prefix deleted"><</span></span></code></pre>
     </div>
   
 

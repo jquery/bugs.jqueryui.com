@@ -139,7 +139,65 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui.slider.js
+===================================================================
+<span class="token coord">--- ui.slider.js	(revision 2349)</span>
+<span class="token coord">+++ ui.slider.js	(working copy)</span>
+<span class="token coord">@@ -34,14 +34,12 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		if (o.range) {
+<span class="token prefix unchanged"> </span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			this.range = $('&lt;div>&lt;/div>');
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			if (o.range === true) {
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				this.range = $('&lt;div>&lt;/div>');
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				if (!o.values) o.values = [this._valueMin(), this._valueMin()];
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				if (o.values.length &amp;&amp; o.values.length != 2) {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				if (o.values.length &amp;&amp; o.values.length &lt; 2) {
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>					o.values = [o.values[0], o.values[0]];
+<span class="token prefix unchanged"> </span>				}
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			} else {
+<span class="token prefix deleted">-</span>				this.range = $('&lt;div>&lt;/div>');
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			}
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>			this.range
+</span><span class="token coord">@@ -473,23 +471,24 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	_refreshValue: function(animate) {
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		var oRange = this.options.range, o = this.options, self = this;
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		var numOptions = this.options.values ? this.options.values.length : 0;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		if (this.options.values &amp;&amp; this.options.values.length) {
+<span class="token prefix deleted">-</span>			var vp0, vp1;
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		if (numOptions) {
+<span class="token prefix inserted">+</span>			var min = this._valueMin();
+<span class="token prefix inserted">+</span>			var diff = this._valueMax() - this._valueMin();
+<span class="token prefix inserted">+</span>			if (oRange === true) {
+<span class="token prefix inserted">+</span>				var firstHandlePercent = (this.values(0) - min) / diff * 100;
+<span class="token prefix inserted">+</span>				var rangePercent = (this.values(numOptions-1) - min) / diff * 100 - firstHandlePercent;
+<span class="token prefix inserted">+</span>				if (self.orientation == 'horizontal') {
+<span class="token prefix inserted">+</span>					self.range.stop(1,1)[animate ? 'animate' : 'css']({ left: firstHandlePercent + '%', width: rangePercent + '%' }, o.animate);
+<span class="token prefix inserted">+</span>				} else {
+<span class="token prefix inserted">+</span>					self.range.stop(1,1)[animate ? 'animate' : 'css']({ bottom: firstHandlePercent + '%', height: rangePercent + '%' }, o.animate);
+<span class="token prefix inserted">+</span>				}
+<span class="token prefix inserted">+</span>			}
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			this.handles.each(function(i, j) {
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				var valPercent = (self.values(i) - self._valueMin()) / (self._valueMax() - self._valueMin()) * 100;
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				var valPercent = (self.values(i) - min) / diff * 100;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				var _set = {}; _set[self.orientation == 'horizontal' ? 'left' : 'bottom'] = valPercent + '%';
+<span class="token prefix unchanged"> </span>				$(this).stop(1,1)[animate ? 'animate' : 'css'](_set, o.animate);
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				if (self.options.range === true) {
+<span class="token prefix deleted">-</span>					if (self.orientation == 'horizontal') {
+<span class="token prefix deleted">-</span>						(i == 0) &amp;&amp; self.range.stop(1,1)[animate ? 'animate' : 'css']({ left: valPercent + '%' }, o.animate);
+<span class="token prefix deleted">-</span>						(i == 1) &amp;&amp; self.range[animate ? 'animate' : 'css']({ width: (valPercent - lastValPercent) + '%' }, { queue: false, duration: o.animate });
+<span class="token prefix deleted">-</span>					} else {
+<span class="token prefix deleted">-</span>						(i == 0) &amp;&amp; self.range.stop(1,1)[animate ? 'animate' : 'css']({ bottom: (valPercent) + '%' }, o.animate);
+<span class="token prefix deleted">-</span>						(i == 1) &amp;&amp; self.range[animate ? 'animate' : 'css']({ height: (valPercent - lastValPercent) + '%' }, { queue: false, duration: o.animate });
+<span class="token prefix deleted">-</span>					}
+<span class="token prefix deleted">-</span>				}
+<span class="token prefix deleted">-</span>				lastValPercent = valPercent;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			});
+<span class="token prefix unchanged"> </span>		} else {
+<span class="token prefix unchanged"> </span>			var value = this.value(),</span></code></pre>
     </div>
   
 

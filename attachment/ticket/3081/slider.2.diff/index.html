@@ -139,7 +139,46 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui/ui.slider.js
+===================================================================
+<span class="token coord">--- ui/ui.slider.js	(revision 439)</span>
+<span class="token coord">+++ ui/ui.slider.js	(working copy)</span>
+<span class="token coord">@@ -157,11 +157,21 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>	
+<span class="token prefix unchanged"> </span>	keydown: function(keyCode, handle) {
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		if(/(37|38|39|40)/.test(keyCode)) {
+<span class="token prefix deleted">-</span>			var oper = /(37|40)/.test(keyCode) ? "-=" : "+=";
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		var k = keyCode;
+<span class="token prefix inserted">+</span>		if(/(33|34|35|36|37|38|39|40)/.test(k)) {
+<span class="token prefix inserted">+</span>			var o = this.options, xpos, ypos;
+<span class="token prefix inserted">+</span>			if (/(35|36)/.test(k)) {
+<span class="token prefix inserted">+</span>				xpos = (k == 35) ? o.max.x : o.min.x;
+<span class="token prefix inserted">+</span>				ypos = (k == 35) ? o.max.y : o.min.y;
+<span class="token prefix inserted">+</span>			} else {
+<span class="token prefix inserted">+</span>				var oper = /(34|37|40)/.test(k) ? "-=" : "+=";
+<span class="token prefix inserted">+</span>				var step = /(37|38|39|40)/.test(k) ? "oneStep" : "pageStep";
+<span class="token prefix inserted">+</span>				xpos = oper + this[step]("x");
+<span class="token prefix inserted">+</span>				ypos = oper + this[step]("y");
+<span class="token prefix inserted">+</span>			}
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			this.moveTo({
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				x: oper + this.oneStep("x"),
+<span class="token prefix deleted">-</span>				y: oper + this.oneStep("y")
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				x: xpos,
+<span class="token prefix inserted">+</span>				y: ypos
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			}, handle);
+<span class="token prefix unchanged"> </span>		}
+<span class="token prefix unchanged"> </span>	},
+</span><span class="token coord">@@ -280,6 +290,9 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	oneStep: function(axis) {
+<span class="token prefix unchanged"> </span>		return this.options.stepping[axis] || 1;
+<span class="token prefix unchanged"> </span>	},
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	pageStep: function(axis) {
+<span class="token prefix inserted">+</span>		return /* this.options.paging[axis] ||*/ 10;
+<span class="token prefix inserted">+</span>	},
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>	start: function(e, handle) {</span></code></pre>
     </div>
   
 

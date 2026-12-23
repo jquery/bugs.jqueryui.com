@@ -137,7 +137,35 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui/jquery.ui.autocomplete.js
+===================================================================
+<span class="token coord">--- ui/jquery.ui.autocomplete.js	(revision 3792)</span>
+<span class="token coord">+++ ui/jquery.ui.autocomplete.js	(working copy)</span>
+<span class="token coord">@@ -17,7 +17,8 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>$.widget( "ui.autocomplete", {
+<span class="token prefix unchanged"> </span>	options: {
+<span class="token prefix unchanged"> </span>		minLength: 1,
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		delay: 300
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		delay: 300,
+<span class="token prefix inserted">+</span>		position: {}
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>	_create: function() {
+<span class="token prefix unchanged"> </span>		var self = this;
+</span><span class="token coord">@@ -119,12 +120,12 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>			.zIndex( this.element.zIndex() + 1 )
+<span class="token prefix unchanged"> </span>			// workaround for jQuery bug #5781 http://dev.jquery.com/ticket/5781
+<span class="token prefix unchanged"> </span>			.css({ top: 0, left: 0 })
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			.position({
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			.position($.extend({
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				my: "left top",
+<span class="token prefix unchanged"> </span>				at: "left bottom",
+<span class="token prefix unchanged"> </span>				of: this.element,
+<span class="token prefix unchanged"> </span>				collision: "none"
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			})
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			}, self.options.position))
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			.hide()
+<span class="token prefix unchanged"> </span>			.data( "menu" );
+<span class="token prefix unchanged"> </span>		if ( $.fn.bgiframe ) {</span></code></pre>
     </div>
   
 

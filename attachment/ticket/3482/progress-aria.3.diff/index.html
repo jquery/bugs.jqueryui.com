@@ -139,7 +139,73 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: tests/progressbar.js
+===================================================================
+<span class="token coord">--- tests/progressbar.js	(revision 846)</span>
+<span class="token coord">+++ tests/progressbar.js	(working copy)</span>
+<span class="token coord">@@ -52,5 +52,20 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>});
+<span class="token prefix unchanged"> </span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>test("accessibility", function() {
+<span class="token prefix inserted">+</span>	expect(7);
+<span class="token prefix inserted">+</span>	el = $("#progressbar").progressbar();
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	equals(el.ariaRole(), "progressbar", "aria role");
+<span class="token prefix inserted">+</span>	equals(el.ariaState("valuemin"), 0, "aria-valuemin");
+<span class="token prefix inserted">+</span>	equals(el.ariaState("valuemax"), 100, "aria-valuemax");
+<span class="token prefix inserted">+</span>	equals(el.ariaState("valuenow"), 0, "aria-valuenow initially");
+<span class="token prefix inserted">+</span>	el.progressbar("progress", 77);
+<span class="token prefix inserted">+</span>	equals(el.ariaState("valuenow"), 77, "aria-valuenow");
+<span class="token prefix inserted">+</span>	el.progressbar("disable");
+<span class="token prefix inserted">+</span>	equals(el.ariaState("disabled"), "true", "aria-disabled");
+<span class="token prefix inserted">+</span>	el.progressbar("enable");
+<span class="token prefix inserted">+</span>	equals(el.ariaState("disabled"), "false", "enabled");
+<span class="token prefix inserted">+</span>});
+<span class="token prefix inserted">+</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>})(jQuery);
+</span>Index: ui/ui.progressbar.js
+===================================================================
+<span class="token coord">--- ui/ui.progressbar.js	(revision 846)</span>
+<span class="token coord">+++ ui/ui.progressbar.js	(working copy)</span>
+<span class="token coord">@@ -23,7 +23,10 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>			text = options.text || '0%';
+<span class="token prefix unchanged"> </span>		
+<span class="token prefix unchanged"> </span>		this.element.addClass("ui-progressbar").width(options.width);
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		this.element.ariaRole("progressbar");
+<span class="token prefix inserted">+</span>		this.element.ariaState("valuemin","0");
+<span class="token prefix inserted">+</span>		this.element.ariaState("valuemax","100");
+<span class="token prefix inserted">+</span>		this.element.ariaState("valuenow","0");
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		$.extend(this, {
+<span class="token prefix unchanged"> </span>			active: false,
+<span class="token prefix unchanged"> </span>			pixelState: 0,
+</span><span class="token coord">@@ -97,11 +100,13 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	disable: function() {
+<span class="token prefix unchanged"> </span>		this.element.addClass("ui-progressbar-disabled");
+<span class="token prefix unchanged"> </span>		this.disabled = true;
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		this.element.ariaState("disabled", true);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>	
+<span class="token prefix unchanged"> </span>	enable: function() {
+<span class="token prefix unchanged"> </span>		this.element.removeClass("ui-progressbar-disabled");
+<span class="token prefix unchanged"> </span>		this.disabled = false;
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		this.element.ariaState("disabled", false);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>	
+<span class="token prefix unchanged"> </span>	pause: function() {
+</span><span class="token coord">@@ -120,9 +125,11 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		this.bar.width(this.pixelState);
+<span class="token prefix unchanged"> </span>		this.textElement.width(this.pixelState);
+<span class="token prefix unchanged"> </span>		
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		var percent = Math.round(this.percentState);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		if (this.options.range &amp;&amp; !this.options.text) {
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			this.textElement.html(Math.round(this.percentState) + '%');
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			this.textElement.html(percent + '%');
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		}
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		this.element.ariaState("valuenow", percent);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		this._propagate('progress', this.ui());
+<span class="token prefix unchanged"> </span>	},</span></code></pre>
     </div>
   
 

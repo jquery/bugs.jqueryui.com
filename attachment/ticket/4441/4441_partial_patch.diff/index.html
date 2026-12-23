@@ -137,7 +137,42 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui.selectable.js
+===================================================================
+<span class="token coord">--- ui.selectable.js	(revision 2593)</span>
+<span class="token coord">+++ ui.selectable.js	(working copy)</span>
+<span class="token coord">@@ -66,6 +66,11 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	_mouseStart: function(event) {
+<span class="token prefix unchanged"> </span>		var self = this;
+<span class="token prefix unchanged"> </span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		if (this._trigger("start", event) === false) {
+<span class="token prefix inserted">+</span>                        this.opos = null;
+<span class="token prefix inserted">+</span>                        return;
+<span class="token prefix inserted">+</span>                }
+<span class="token prefix inserted">+</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		this.opos = [event.pageX, event.pageY];
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		if (this.options.disabled)
+</span><span class="token coord">@@ -75,8 +80,6 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		this.selectees = $(options.filter, this.element[0]);
+<span class="token prefix unchanged"> </span>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		this._trigger("start", event);
+<span class="token prefix deleted">-</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		$(options.appendTo).append(this.helper);
+<span class="token prefix unchanged"> </span>		// position helper (lasso)
+<span class="token prefix unchanged"> </span>		this.helper.css({
+</span><span class="token coord">@@ -126,8 +129,10 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>	_mouseDrag: function(event) {
+<span class="token prefix unchanged"> </span>		var self = this;
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>                if (!this.opos) //if we never really started a selection
+<span class="token prefix inserted">+</span>                        return;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		this.dragged = true;
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>                
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		if (this.options.disabled)
+<span class="token prefix unchanged"> </span>			return;</span></code></pre>
     </div>
   
 

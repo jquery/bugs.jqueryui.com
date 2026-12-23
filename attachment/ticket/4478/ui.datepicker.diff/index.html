@@ -137,7 +137,37 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui.datepicker.js
+===================================================================
+<span class="token coord">--- ui.datepicker.js	(revision 3312)</span>
+<span class="token coord">+++ ui.datepicker.js	(working copy)</span>
+<span class="token coord">@@ -65,6 +65,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		buttonText: '...', // Text for trigger button
+<span class="token prefix unchanged"> </span>		buttonImage: '', // URL for trigger button image
+<span class="token prefix unchanged"> </span>		buttonImageOnly: false, // True if the image appears alone, false if it appears on a button
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		disableAutoComplete: false,
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		hideIfNoPrevNext: false, // True to hide next/previous month links
+<span class="token prefix unchanged"> </span>			// if not applicable, false to just disable them
+<span class="token prefix unchanged"> </span>		navigationAsDateFormat: false, // True if date formatting applied to prev/today/next links
+</span><span class="token coord">@@ -173,6 +174,9 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		var isRTL = this._get(inst, 'isRTL');
+<span class="token prefix unchanged"> </span>		if (appendText)
+<span class="token prefix unchanged"> </span>			input[isRTL ? 'before' : 'after']('&lt;span class="' + this._appendClass + '">' + appendText + '&lt;/span>');
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		var doDisableAutoComplete = this._get(inst, 'disableAutoComplete');
+<span class="token prefix inserted">+</span>		if (doDisableAutoComplete)
+<span class="token prefix inserted">+</span>			input.attr('autocomplete', 'off');
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		var showOn = this._get(inst, 'showOn');
+<span class="token prefix unchanged"> </span>		if (showOn == 'focus' || showOn == 'both') // pop-up date picker when in the marked field
+<span class="token prefix unchanged"> </span>			input.focus(this._showDatepicker);
+</span><span class="token coord">@@ -1404,7 +1408,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>					drawMonth = 0;
+<span class="token prefix unchanged"> </span>					drawYear++;
+<span class="token prefix unchanged"> </span>				}
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				calender += '&lt;/tbody>&lt;/table>' + (isMultiMonth ? '&lt;/div>' + 
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				calender += '&lt;/tbody>&lt;/table>' + (isMultiMonth ? '&lt;/div>' +
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>							((numMonths[0] > 0 &amp;&amp; col == numMonths[1]-1) ? '&lt;div class="ui-datepicker-row-break">&lt;/div>' : '') : '');
+<span class="token prefix unchanged"> </span>				group += calender;
+<span class="token prefix unchanged"> </span>			}</span></code></pre>
     </div>
   
 

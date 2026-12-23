@@ -139,7 +139,140 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: tests/accordion.js
+===================================================================
+<span class="token coord">--- tests/accordion.js	(revision 930)</span>
+<span class="token coord">+++ tests/accordion.js	(working copy)</span>
+<span class="token coord">@@ -129,4 +129,22 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	.accordion("activate", 0);
+<span class="token prefix unchanged"> </span>});
+<span class="token prefix unchanged"> </span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>test("accessibility", function () {
+<span class="token prefix inserted">+</span>	expect(9);
+<span class="token prefix inserted">+</span>	var ac = $('#list1').accordion().accordion("activate", 1);
+<span class="token prefix inserted">+</span>	var headers = $(".ui-accordion-header");
+<span class="token prefix inserted">+</span>		
+<span class="token prefix inserted">+</span>	equals( headers.eq(1).attr("tabindex"), "0", "active header should have tabindex=0");
+<span class="token prefix inserted">+</span>	equals( headers.eq(0).attr("tabindex"), "-1", "inactive header should have tabindex=-1");
+<span class="token prefix inserted">+</span>	equals( ac.attr("role"), "tablist", "main role");
+<span class="token prefix inserted">+</span>	equals( headers.attr("role"), "tab", "tab roles");
+<span class="token prefix inserted">+</span>	equals( headers.next().attr("role"), "tabpanel", "tabpanel roles");
+<span class="token prefix inserted">+</span>	equals( headers.eq(1).attr("aria-expanded"), "true", "active tab has aria-expanded");
+<span class="token prefix inserted">+</span>	equals( headers.eq(0).attr("aria-expanded"), "false", "inactive tab has aria-expanded");
+<span class="token prefix inserted">+</span>	ac.accordion("activate", 0);
+<span class="token prefix inserted">+</span>	equals( headers.eq(0).attr("aria-expanded"), "true", "newly active tab has aria-expanded");
+<span class="token prefix inserted">+</span>	equals( headers.eq(1).attr("aria-expanded"), "false", "newly inactive tab has aria-expanded");
+<span class="token prefix inserted">+</span>});
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>})(jQuery);
+</span>Index: ui/ui.accordion.js
+===================================================================
+<span class="token coord">--- ui/ui.accordion.js	(revision 930)</span>
+<span class="token coord">+++ ui/ui.accordion.js	(working copy)</span>
+<span class="token coord">@@ -41,7 +41,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>			this.element.addClass("ui-accordion");
+<span class="token prefix unchanged"> </span>			$('&lt;span class="ui-accordion-left"/>').insertBefore(options.headers);
+<span class="token prefix unchanged"> </span>			$('&lt;span class="ui-accordion-right"/>').appendTo(options.headers);
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			options.headers.addClass("ui-accordion-header").attr("tabindex", "0");
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			options.headers.addClass("ui-accordion-header");
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		}
+<span class="token prefix unchanged"> </span>		
+<span class="token prefix unchanged"> </span>		var maxHeight;
+</span><span class="token coord">@@ -60,23 +60,83 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>				maxHeight = Math.max(maxHeight, $(this).outerHeight());
+<span class="token prefix unchanged"> </span>			}).height(maxHeight);
+<span class="token prefix unchanged"> </span>		}
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				
+<span class="token prefix inserted">+</span>		this.element.attr('role','tablist');
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>		var self=this;
+<span class="token prefix inserted">+</span>		options.headers
+<span class="token prefix inserted">+</span>			.attr('role','tab')
+<span class="token prefix inserted">+</span>			.bind('keydown', function(e) { return self._keydown(e); })
+<span class="token prefix inserted">+</span>			.next()
+<span class="token prefix inserted">+</span>			.attr('role','tabpanel');
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		
+<span class="token prefix unchanged"> </span>		options.headers
+<span class="token prefix unchanged"> </span>			.not(options.active || "")
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			.attr('aria-expanded','false')
+<span class="token prefix inserted">+</span>			.attr("tabIndex", "-1")
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			.next()
+<span class="token prefix unchanged"> </span>			.hide();
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		options.active.parent().andSelf().addClass(options.selectedClass);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			
+<span class="token prefix inserted">+</span>		// make sure at least one header is in the tab order
+<span class="token prefix inserted">+</span>		if (!options.active.length) {
+<span class="token prefix inserted">+</span>			options.headers.eq(0).attr('tabIndex','0');
+<span class="token prefix inserted">+</span>		} else {
+<span class="token prefix inserted">+</span>			options.active
+<span class="token prefix inserted">+</span>				.attr('aria-expanded','true')
+<span class="token prefix inserted">+</span>				.attr("tabIndex", "0")
+<span class="token prefix inserted">+</span>				.parent().andSelf().addClass(options.selectedClass);
+<span class="token prefix inserted">+</span>		}
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		// only need links in taborder for Safari
+<span class="token prefix inserted">+</span>		if (!$.browser.safari)
+<span class="token prefix inserted">+</span>			options.headers.find('a').attr('tabIndex','-1');
+<span class="token prefix inserted">+</span>		
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		if (options.event) {
+<span class="token prefix unchanged"> </span>			this.element.bind((options.event) + ".accordion", clickHandler);
+<span class="token prefix unchanged"> </span>		}
+<span class="token prefix unchanged"> </span>	},
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	
+<span class="token prefix inserted">+</span>	_keydown: function(e) {
+<span class="token prefix inserted">+</span>		if (this.options.disabled || e.altKey || e.ctrlKey)
+<span class="token prefix inserted">+</span>			return;
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>		var keyCode = $.keyCode;
+<span class="token prefix inserted">+</span>		
+<span class="token prefix inserted">+</span>		var length = this.options.headers.length;
+<span class="token prefix inserted">+</span>		var currentIndex = this.options.headers.index(e.target);
+<span class="token prefix inserted">+</span>		var toFocus = false;
+<span class="token prefix inserted">+</span>		
+<span class="token prefix inserted">+</span>		if (e.keyCode == keyCode.RIGHT || e.keyCode == keyCode.DOWN){
+<span class="token prefix inserted">+</span>		
+<span class="token prefix inserted">+</span>			toFocus = this.options.headers[(currentIndex + 1) % length];
+<span class="token prefix inserted">+</span>			
+<span class="token prefix inserted">+</span>		} else if (e.keyCode == keyCode.LEFT || e.keyCode == keyCode.UP) {
+<span class="token prefix inserted">+</span>			
+<span class="token prefix inserted">+</span>			toFocus = this.options.headers[(currentIndex - 1 + length) % length];
+<span class="token prefix inserted">+</span>			
+<span class="token prefix inserted">+</span>		} else if (e.keyCode == keyCode.SPACE || e.keyCode == keyCode.ENTER) {
+<span class="token prefix inserted">+</span>			
+<span class="token prefix inserted">+</span>			return clickHandler.call(this.element[0], { target: e.target });
+<span class="token prefix inserted">+</span>			
+<span class="token prefix inserted">+</span>		}
+<span class="token prefix inserted">+</span>		
+<span class="token prefix inserted">+</span>		if (toFocus) {
+<span class="token prefix inserted">+</span>			$(e.target).attr('tabIndex','-1');
+<span class="token prefix inserted">+</span>			$(toFocus).attr('tabIndex','0');
+<span class="token prefix inserted">+</span>			toFocus.focus();
+<span class="token prefix inserted">+</span>			return false;
+<span class="token prefix inserted">+</span>		}
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>		return true;
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>	
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	activate: function(index) {
+<span class="token prefix unchanged"> </span>		// call clickHandler with custom event
+<span class="token prefix unchanged"> </span>		clickHandler.call(this.element[0], {
+<span class="token prefix unchanged"> </span>			target: findActive( this.options.headers, index )[0]
+<span class="token prefix unchanged"> </span>		});
+<span class="token prefix unchanged"> </span>	},
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	destroy: function() {
+<span class="token prefix unchanged"> </span>		this.options.headers.parent().andSelf().removeClass(this.options.selectedClass);
+<span class="token prefix unchanged"> </span>		this.options.headers.prev(".ui-accordion-left").remove();
+</span><span class="token coord">@@ -189,6 +249,8 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		}
+<span class="token prefix unchanged"> </span>		complete(true);
+<span class="token prefix unchanged"> </span>	}
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	toHide.prev().attr('aria-expanded','false').attr("tabIndex", "-1");
+<span class="token prefix inserted">+</span>	toShow.prev().attr('aria-expanded','true').attr("tabIndex", "0").focus();;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>}
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>function clickHandler(event) {</span></code></pre>
     </div>
   
 

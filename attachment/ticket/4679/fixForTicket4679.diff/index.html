@@ -139,7 +139,25 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui/ui.dialog.js
+===================================================================
+<span class="token coord">--- ui/ui.dialog.js	(revision 2935)</span>
+<span class="token coord">+++ ui/ui.dialog.js	(working copy)</span>
+<span class="token coord">@@ -126,6 +126,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		(options.resizable &amp;&amp; $.fn.resizable &amp;&amp; self._makeResizable());
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		self._createButtons(options.buttons);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		self._position(options.position);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		self._isOpen = false;
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		(options.stackfix &amp;&amp; $.fn.stackfix &amp;&amp; uiDialog.stackfix());
+</span><span class="token coord">@@ -223,7 +224,6 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		self.overlay = options.modal ? new $.ui.dialog.overlay(self) : null;
+<span class="token prefix unchanged"> </span>		(uiDialog.next().length &amp;&amp; uiDialog.appendTo('body'));
+<span class="token prefix unchanged"> </span>		self._size();
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		self._position(options.position);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		uiDialog.show(options.show);
+<span class="token prefix unchanged"> </span>		self.moveToTop(true);</span></code></pre>
     </div>
   
 

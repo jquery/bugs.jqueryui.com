@@ -139,7 +139,16 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff"><span class="token coord">91,93d90</span>
+<span class="token deleted-arrow deleted"><span class="token prefix deleted"><</span> 			var onlyLocation= location.toString().split('#')[0];
+<span class="token prefix deleted"><</span> 			var locArray= onlyLocation.split('/');
+<span class="token prefix deleted"><</span> 			var lastElement= locArray[locArray.length-1];
+</span><span class="token coord">95,97c92</span>
+<span class="token deleted-arrow deleted"><span class="token prefix deleted"><</span> 					(baseEl = $('base')[0]) &amp;&amp; hrefBase === baseEl.href) ||
+<span class="token prefix deleted"><</span> 					(hrefBase.indexOf('/') == -1 &amp;&amp; hrefBase == lastElement)
+<span class="token prefix deleted"><</span> 				) {
+</span><span class="token coord">---</span>
+<span class="token inserted-arrow inserted"><span class="token prefix inserted">></span> 					(baseEl = $('base')[0]) &amp;&amp; hrefBase === baseEl.href)) {</span></code></pre>
     </div>
   
 

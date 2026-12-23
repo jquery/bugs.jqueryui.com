@@ -139,7 +139,19 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui/ui.dialog.js
+===================================================================
+<span class="token coord">--- ui/ui.dialog.js	(revision 2125)</span>
+<span class="token coord">+++ ui/ui.dialog.js	(working copy)</span>
+<span class="token coord">@@ -64,7 +64,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>					'aria-labelledby': titleId
+<span class="token prefix unchanged"> </span>				})
+<span class="token prefix unchanged"> </span>				.mousedown(function(event) {
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>					self.moveToTop(event);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>					self.moveToTop(false, event);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				}),
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>			uiDialogContent = this.element</span></code></pre>
     </div>
   
 

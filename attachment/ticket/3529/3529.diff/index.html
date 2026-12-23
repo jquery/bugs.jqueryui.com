@@ -139,7 +139,159 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: tests/progressbar.js
+===================================================================
+<span class="token coord">--- tests/progressbar.js	(revision 859)</span>
+<span class="token coord">+++ tests/progressbar.js	(working copy)</span>
+<span class="token coord">@@ -56,16 +56,16 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	expect(7);
+<span class="token prefix unchanged"> </span>	el = $("#progressbar").progressbar();
+<span class="token prefix unchanged"> </span>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>	equals(el.ariaRole(), "progressbar", "aria role");
+<span class="token prefix deleted">-</span>	equals(el.ariaState("valuemin"), 0, "aria-valuemin");
+<span class="token prefix deleted">-</span>	equals(el.ariaState("valuemax"), 100, "aria-valuemax");
+<span class="token prefix deleted">-</span>	equals(el.ariaState("valuenow"), 0, "aria-valuenow initially");
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	equals(el.attr("role"), "progressbar", "aria role");
+<span class="token prefix inserted">+</span>	equals(el.attr("aria-valuemin"), 0, "aria-valuemin");
+<span class="token prefix inserted">+</span>	equals(el.attr("aria-valuemax"), 100, "aria-valuemax");
+<span class="token prefix inserted">+</span>	equals(el.attr("aria-valuenow"), 0, "aria-valuenow initially");
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	el.progressbar("progress", 77);
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>	equals(el.ariaState("valuenow"), 77, "aria-valuenow");
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	equals(el.attr("aria-valuenow"), 77, "aria-valuenow");
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	el.progressbar("disable");
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>	equals(el.ariaState("disabled"), "true", "aria-disabled");
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	equals(el.attr("aria-disabled"), "true", "aria-disabled");
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	el.progressbar("enable");
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>	equals(el.ariaState("disabled"), "false", "enabled");
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	equals(el.attr("aria-disabled"), "false", "enabled");
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>});
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>})(jQuery);
+</span>Index: ui/ui.core.js
+===================================================================
+<span class="token coord">--- ui/ui.core.js	(revision 859)</span>
+<span class="token coord">+++ ui/ui.core.js	(working copy)</span>
+<span class="token coord">@@ -108,7 +108,28 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	}
+<span class="token prefix unchanged"> </span>};
+<span class="token prefix unchanged"> </span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>// WAI-ARIA normalization
+<span class="token prefix inserted">+</span>// tweak $.attr for FF2 implementation
+<span class="token prefix inserted">+</span>if (isFF2){
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>var attr = $.attr;
+<span class="token prefix inserted">+</span>$.attr = function(elem, name, value){
+<span class="token prefix inserted">+</span>	return (name == 'role'?
+<span class="token prefix inserted">+</span>		((value !== undefined)?
+<span class="token prefix inserted">+</span>			attr.call(this, elem, name, "wairole:"+value)
+<span class="token prefix inserted">+</span>			: (attr.apply(this, arguments) || "").replace(/^wairole:/, ""))
+<span class="token prefix inserted">+</span>		
+<span class="token prefix inserted">+</span>		:((/aria-/.test(name))?
+<span class="token prefix inserted">+</span>			((value !== undefined)?
+<span class="token prefix inserted">+</span>				elem.setAttributeNS("http://www.w3.org/2005/07/aaa", name.replace(/^aria-/,"aaa:"), value)
+<span class="token prefix inserted">+</span>				: attr.call(this, elem, name.replace(/^aria-/,"aaa:")))
+<span class="token prefix inserted">+</span>			: attr.apply(this,arguments))
+<span class="token prefix inserted">+</span>        
+<span class="token prefix inserted">+</span>    );
+<span class="token prefix inserted">+</span>};
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>}
+<span class="token prefix inserted">+</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>//jQuery plugins
+<span class="token prefix unchanged"> </span>$.fn.extend({
+<span class="token prefix unchanged"> </span>	
+</span><span class="token coord">@@ -133,32 +154,6 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>			.attr('unselectable', 'on')
+<span class="token prefix unchanged"> </span>			.css('MozUserSelect', 'none')
+<span class="token prefix unchanged"> </span>			.bind('selectstart.ui', function() { return false; });
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>	},
+<span class="token prefix deleted">-</span>	
+<span class="token prefix deleted">-</span>	// WAI-ARIA Semantics
+<span class="token prefix deleted">-</span>	ariaRole: function(role) {
+<span class="token prefix deleted">-</span>		return (role !== undefined
+<span class="token prefix deleted">-</span>			
+<span class="token prefix deleted">-</span>			// setter
+<span class="token prefix deleted">-</span>			? this.attr("role", isFF2 ? "wairole:" + role : role)
+<span class="token prefix deleted">-</span>			
+<span class="token prefix deleted">-</span>			// getter
+<span class="token prefix deleted">-</span>			: (this.attr("role") || "").replace(/^wairole:/, ""));
+<span class="token prefix deleted">-</span>	},
+<span class="token prefix deleted">-</span>	
+<span class="token prefix deleted">-</span>	ariaState: function(state, value) {
+<span class="token prefix deleted">-</span>		return (value !== undefined
+<span class="token prefix deleted">-</span>			
+<span class="token prefix deleted">-</span>			// setter
+<span class="token prefix deleted">-</span>			? this.each(function(i, el) {
+<span class="token prefix deleted">-</span>				(isFF2
+<span class="token prefix deleted">-</span>					? el.setAttributeNS("http://www.w3.org/2005/07/aaa",
+<span class="token prefix deleted">-</span>						"aaa:" + state, value)
+<span class="token prefix deleted">-</span>					: $(el).attr("aria-" + state, value));
+<span class="token prefix deleted">-</span>			})
+<span class="token prefix deleted">-</span>			
+<span class="token prefix deleted">-</span>			// getter
+<span class="token prefix deleted">-</span>			: this.attr(isFF2 ? "aaa:" + state : "aria-" + state));
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	}
+<span class="token prefix unchanged"> </span>	
+<span class="token prefix unchanged"> </span>});
+</span>Index: ui/ui.progressbar.js
+===================================================================
+<span class="token coord">--- ui/ui.progressbar.js	(revision 859)</span>
+<span class="token coord">+++ ui/ui.progressbar.js	(working copy)</span>
+<span class="token coord">@@ -25,10 +25,10 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		this.element
+<span class="token prefix unchanged"> </span>			.addClass("ui-progressbar")
+<span class="token prefix unchanged"> </span>			.width(options.width)
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			.ariaRole("progressbar")
+<span class="token prefix deleted">-</span>			.ariaState("valuemin","0")
+<span class="token prefix deleted">-</span>			.ariaState("valuemax","100")
+<span class="token prefix deleted">-</span>			.ariaState("valuenow","0");
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			.attr("role","progressbar")
+<span class="token prefix inserted">+</span>			.attr("aria-valuemin","0")
+<span class="token prefix inserted">+</span>			.attr("aria-valuemax","100")
+<span class="token prefix inserted">+</span>			.attr("aria-valuenow","0");
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			
+<span class="token prefix unchanged"> </span>		$.extend(this, {
+<span class="token prefix unchanged"> </span>			active: false,
+</span><span class="token coord">@@ -103,13 +103,13 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	disable: function() {
+<span class="token prefix unchanged"> </span>		this.element.addClass("ui-progressbar-disabled");
+<span class="token prefix unchanged"> </span>		this.disabled = true;
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		this.element.ariaState("disabled", true);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		this.element.attr("aria-disabled", true);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>	
+<span class="token prefix unchanged"> </span>	enable: function() {
+<span class="token prefix unchanged"> </span>		this.element.removeClass("ui-progressbar-disabled");
+<span class="token prefix unchanged"> </span>		this.disabled = false;
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		this.element.ariaState("disabled", false);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		this.element.attr("aria-disabled", false);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>	
+<span class="token prefix unchanged"> </span>	pause: function() {
+</span><span class="token coord">@@ -132,7 +132,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		if (this.options.range &amp;&amp; !this.options.text) {
+<span class="token prefix unchanged"> </span>			this.textElement.html(percent + '%');
+<span class="token prefix unchanged"> </span>		}
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		this.element.ariaState("valuenow", percent);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		this.element.attr("aria-valuenow", percent);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		this._propagate('progress', this.ui());
+<span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>	
+</span>Index: ui/ui.dialog.js
+===================================================================
+<span class="token coord">--- ui/ui.dialog.js	(revision 859)</span>
+<span class="token coord">+++ ui/ui.dialog.js	(working copy)</span>
+<span class="token coord">@@ -83,8 +83,8 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>					(options.closeOnEscape &amp;&amp; ev.keyCode
+<span class="token prefix unchanged"> </span>						&amp;&amp; ev.keyCode == $.keyCode.ESCAPE &amp;&amp; self.close());
+<span class="token prefix unchanged"> </span>				})
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				.ariaRole("dialog")
+<span class="token prefix deleted">-</span>				.ariaState("labelledby", titleId)
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				.attr("role","dialog")
+<span class="token prefix inserted">+</span>				.attr("aria-labelledby", titleId)
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				.mouseup(function() {
+<span class="token prefix unchanged"> </span>					self.moveToTop();
+<span class="token prefix unchanged"> </span>				}),</span></code></pre>
     </div>
   
 

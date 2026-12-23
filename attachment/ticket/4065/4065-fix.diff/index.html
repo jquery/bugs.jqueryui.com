@@ -139,7 +139,49 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">diff --git a/ui/ui.dialog.js b/ui/ui.dialog.js
+index 1edfee1..bbbe428 100644
+<span class="token coord">--- a/ui/ui.dialog.js</span>
+<span class="token coord">+++ b/ui/ui.dialog.js</span>
+@@ -30,6 +30,7 @@ var setDataSwitch = {
+<span class="token unchanged"><span class="token prefix unchanged"> </span>$.widget("ui.dialog", {
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>	_init: function() {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		this.container = $(this.element).parent().get(0);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		this.originalTitle = this.element.attr('title');
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		var self = this,
+</span>@@ -143,11 +144,11 @@ $.widget("ui.dialog", {
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	destroy: function() {
+<span class="token prefix unchanged"> </span>		(this.overlay &amp;&amp; this.overlay.destroy());
+<span class="token prefix unchanged"> </span>		this.uiDialog.hide();
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		this.element
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		$(this.container).append(this.element
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			.unbind('.dialog')
+<span class="token prefix unchanged"> </span>			.removeData('dialog')
+<span class="token prefix unchanged"> </span>			.removeClass('ui-dialog-content ui-widget-content')
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>			.hide().appendTo('body');
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			.hide());
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		this.uiDialog.remove();
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		(this.originalTitle &amp;&amp; this.element.attr('title', this.originalTitle));
+</span>@@ -157,15 +158,15 @@ $.widget("ui.dialog", {
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		if (false === this._trigger('beforeclose', event)) {
+<span class="token prefix unchanged"> </span>			return;
+<span class="token prefix unchanged"> </span>		}
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		(this.overlay &amp;&amp; this.overlay.destroy());
+<span class="token prefix unchanged"> </span>		this.uiDialog
+<span class="token prefix unchanged"> </span>			.hide(this.options.hide)
+<span class="token prefix unchanged"> </span>			.unbind('keypress.ui-dialog');
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		this.destroy();
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>		this._trigger('close', event);
+<span class="token prefix unchanged"> </span>		$.ui.dialog.overlay.resize();
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		this._isOpen = false;
+<span class="token prefix unchanged"> </span>	},</span></code></pre>
     </div>
   
 

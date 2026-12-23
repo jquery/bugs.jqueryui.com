@@ -139,7 +139,60 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui.slider.js
+===================================================================
+<span class="token coord">--- ui.slider.js	(revision 847)</span>
+<span class="token coord">+++ ui.slider.js	(working copy)</span>
+<span class="token coord">@@ -22,6 +22,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	plugins: {},
+<span class="token prefix unchanged"> </span>	ui: function(e) {
+<span class="token prefix unchanged"> </span>		return {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			instance: this,
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			options: this.options,
+<span class="token prefix unchanged"> </span>			handle: this.currentHandle,
+<span class="token prefix unchanged"> </span>			value: this.options.axis != "both" || !this.options.axis ? Math.round(this.value(null,this.options.axis == "vertical" ? "y" : "x")) : {
+</span><span class="token coord">@@ -31,9 +32,11 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>			range: this._getRange()
+<span class="token prefix unchanged"> </span>		};
+<span class="token prefix unchanged"> </span>	},
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>	_propagate: function(n,e) {
+<span class="token prefix deleted">-</span>		$.ui.plugin.call(this, n, [e, this.ui()]);
+<span class="token prefix deleted">-</span>		this.element.triggerHandler(n == "slide" ? n : "slide"+n, [e, this.ui()], this.options[n]);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	_propagate: function(n,e,extra) {
+<span class="token prefix inserted">+</span>		e = e  || $.event.fix({ type: n, target: this.element[0] });
+<span class="token prefix inserted">+</span>		extra = $.extend(this.ui(), extra);
+<span class="token prefix inserted">+</span>		$.ui.plugin.call(this, n, [e, extra]);
+<span class="token prefix inserted">+</span>		this.element.triggerHandler(n == "slide" ? n : "slide"+n, [e, extra], this.options[n]);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>	destroy: function() {
+<span class="token prefix unchanged"> </span>		
+</span><span class="token coord">@@ -365,7 +368,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		return false;
+<span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>	
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>	moveTo: function(value, handle, noPropagation) {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	moveTo: function(value, handle, callerInfo) {
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		
+<span class="token prefix unchanged"> </span>		var o = this.options;
+<span class="token prefix unchanged"> </span>		
+</span><span class="token coord">@@ -433,12 +436,12 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>			y: Math.round(this._convertValue(y, "y")) || 0
+<span class="token prefix unchanged"> </span>		};
+<span class="token prefix unchanged"> </span>		
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		if (!noPropagation) {
+<span class="token prefix deleted">-</span>			this._propagate('start', null);
+<span class="token prefix deleted">-</span>			this._propagate("slide", null);
+<span class="token prefix deleted">-</span>			this._propagate('stop', null);
+<span class="token prefix deleted">-</span>			this._propagate('change', null);
+<span class="token prefix deleted">-</span>		}
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		
+<span class="token prefix inserted">+</span>		this._propagate('start', null, {callerInfo: callerInfo});
+<span class="token prefix inserted">+</span>		this._propagate("slide", null, {callerInfo: callerInfo});
+<span class="token prefix inserted">+</span>		this._propagate('stop', null, {callerInfo: callerInfo});
+<span class="token prefix inserted">+</span>		this._propagate('change', null, {callerInfo: callerInfo});
+<span class="token prefix inserted">+</span>		
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	}
+<span class="token prefix unchanged"> </span>});</span></code></pre>
     </div>
   
 

@@ -137,7 +137,209 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: colorpicker.html
+===================================================================
+<span class="token coord">--- colorpicker.html	(revision 253)</span>
+<span class="token coord">+++ colorpicker.html	(working copy)</span>
+<span class="token coord">@@ -1,28 +1,28 @@</span>
+<span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>﻿&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<span class="token prefix unchanged"> </span>&lt;html>
+<span class="token prefix unchanged"> </span>	&lt;head>
+<span class="token prefix unchanged"> </span>		&lt;meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+<span class="token prefix unchanged"> </span>		&lt;title>Color picker&lt;/title>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		&lt;script type="text/javascript" src="../../jquery/src/core.js">&lt;/script>
+<span class="token prefix deleted">-</span>		&lt;script type="text/javascript" src="../../jquery/src/selector.js">&lt;/script>
+<span class="token prefix deleted">-</span>		&lt;script type="text/javascript" src="../../jquery/src/event.js">&lt;/script>
+<span class="token prefix deleted">-</span>		&lt;script type="text/javascript" src="../../jquery/src/ajax.js">&lt;/script>
+<span class="token prefix deleted">-</span>		&lt;script type="text/javascript" src="../../jquery/src/fx.js">&lt;/script>
+<span class="token prefix deleted">-</span>		&lt;script type="text/javascript" src="../../jquery/src/offset.js">&lt;/script>
+<span class="token prefix deleted">-</span>	
+<span class="token prefix deleted">-</span>		&lt;script type="text/javascript" src="../ui.base.js">&lt;/script>
+<span class="token prefix deleted">-</span>		&lt;script type="text/javascript" src="../ui.slider.js">&lt;/script>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>		&lt;script type="text/javascript" src="../../../trunk/jquery-1.2.6.js">&lt;/script>
+<span class="token prefix inserted">+</span>		
+<span class="token prefix inserted">+</span>		&lt;script type="text/javascript" src="../../../trunk/ui/ui.core.js">&lt;/script>
+<span class="token prefix inserted">+</span>		&lt;script type="text/javascript" src="../../../trunk/ui/ui.slider.js">&lt;/script>
+<span class="token prefix inserted">+</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		&lt;script type="text/javascript" src="ui.colorpicker.js">&lt;/script>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		&lt;script src="pngFix/jquery.pngFix.js" type="text/javascript" charset="utf-8">&lt;/script>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>		&lt;script type="text/javascript" src="pngFix/jquery.pngFix.js">&lt;/script>
+<span class="token prefix inserted">+</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		&lt;link type="text/css" rel="stylesheet" href="ui.colorpicker.css">&lt;/link>
+<span class="token prefix unchanged"> </span>		
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		&lt;script type="text/javascript" charset="utf-8">
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		&lt;script type="text/javascript">
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			$(document).ready(function() {
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				$("&lt;div>").appendTo("body").colorpicker();
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				$("&lt;div/>").appendTo("body").colorpicker();
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				$(document).pngFix();
+<span class="token prefix unchanged"> </span>			});
+<span class="token prefix unchanged"> </span>		&lt;/script>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	&lt;/head>
+<span class="token prefix unchanged"> </span>	&lt;body>
+<span class="token prefix unchanged"> </span>		&lt;!-- No markup! -->
+</span>Index: ui.colorpicker.js
+===================================================================
+<span class="token coord">--- ui.colorpicker.js	(revision 253)</span>
+<span class="token coord">+++ ui.colorpicker.js	(working copy)</span>
+<span class="token coord">@@ -1,24 +1,27 @@</span>
+<span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>;(function($) {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>﻿;(function($) {
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>	$.fn.extend({
+<span class="token prefix deleted">-</span>		colorpicker: function(options) {
+<span class="token prefix deleted">-</span>			var args = Array.prototype.slice.call(arguments, 1);
+<span class="token prefix deleted">-</span>			return this.each(function() {
+<span class="token prefix deleted">-</span>				if (typeof options == "string") {
+<span class="token prefix deleted">-</span>					var inst = $.data(this, "colorpicker");
+<span class="token prefix deleted">-</span>					if(inst) inst[options].apply(inst, args);
+<span class="token prefix deleted">-</span>				} else if(!$.data(this, "colorpicker"))
+<span class="token prefix deleted">-</span>					new $.ui.colorpicker(this, options);
+<span class="token prefix deleted">-</span>			});
+<span class="token prefix deleted">-</span>		}
+<span class="token prefix deleted">-</span>	});
+<span class="token prefix deleted">-</span>	
+<span class="token prefix deleted">-</span>	$.ui.colorpicker = function(element, options) {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>$.widget("ui.colorpicker", {
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	plugins: {},
+<span class="token prefix inserted">+</span>	ui: function(e) {
+<span class="token prefix inserted">+</span>		return {
+<span class="token prefix inserted">+</span>			options: this.options,
+<span class="token prefix inserted">+</span>			element: this.element,
+<span class="token prefix inserted">+</span>			rgb: this.currentColor,
+<span class="token prefix inserted">+</span>			hex: (this.toHex(this.currentColor.r) + this.toHex(this.currentColor.g) + this.toHex(this.currentColor.b)).toUpperCase()
+<span class="token prefix inserted">+</span>		};
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>	propagate: function(n,e) {
+<span class="token prefix inserted">+</span>		$.ui.plugin.call(this, n, [e, this.ui()]);
+<span class="token prefix inserted">+</span>		return this.element.triggerHandler(n == "pick" ? n : "pick"+n, [e, this.ui()], this.options[n]);
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>	init: function() {
+<span class="token prefix inserted">+</span>
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		//Initialize needed constants
+<span class="token prefix unchanged"> </span>		var self = this;
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		this.element = $(element);
+<span class="token prefix deleted">-</span>		var o = this.options = $.extend({}, options);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		var element = this.element;
+<span class="token prefix inserted">+</span>		var o = this.options = $.extend({}, self.options);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		
+<span class="token prefix unchanged"> </span>		$.data(element, "colorpicker", this);
+<span class="token prefix unchanged"> </span>		this.element.addClass("ui-colorpicker")
+</span><span class="token coord">@@ -85,63 +88,48 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		});		
+<span class="token prefix unchanged"> </span>		
+<span class="token prefix unchanged"> </span>		
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>	};
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>	destroy: function() {
+<span class="token prefix inserted">+</span>		if(!$.data(this.element[0], 'colorpicker')) return;
+<span class="token prefix inserted">+</span>		this.element
+<span class="token prefix inserted">+</span>			.removeClass("ui-colorpicker ui-colorpicker-disabled")
+<span class="token prefix inserted">+</span>			.removeData("colorpicker")
+<span class="token prefix inserted">+</span>			.unbind(".colorpicker");
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>	enable: function() {
+<span class="token prefix inserted">+</span>		this.element.removeClass("ui-colorpicker-disabled");
+<span class="token prefix inserted">+</span>		this.options.disabled = false;
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>	disable: function() {
+<span class="token prefix inserted">+</span>		this.element.addClass("ui-colorpicker-disabled");
+<span class="token prefix inserted">+</span>		this.options.disabled = true;
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>	setVertColor: function(indic){
+<span class="token prefix inserted">+</span>		var n=256/6, j=256/n, C=indic, c=C%n;
+<span class="token prefix inserted">+</span>		this.baseColor = {
+<span class="token prefix inserted">+</span>			r : parseInt(C&lt;n?255:C&lt;n*2?255-c*j:C&lt;n*4?0:C&lt;n*5?c*j:255),
+<span class="token prefix inserted">+</span>			g : parseInt(C&lt;n*2?0:C&lt;n*3?c*j:C&lt;n*5?255:255-c*j),
+<span class="token prefix inserted">+</span>			b : parseInt(C&lt;n?c*j:C&lt;n*3?255:C&lt;n*4?255-c*j:0)
+<span class="token prefix inserted">+</span>		};
+<span class="token prefix inserted">+</span>		
+<span class="token prefix inserted">+</span>		$("div.ui-colorpicker-color", this.element).css('backgroundColor', 'rgb(' + this.baseColor.r + ',' + this.baseColor.g + ',' + this.baseColor.b + ')');
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>	setGradientColor: function(){
+<span class="token prefix inserted">+</span>		var r = Math.round((1-(1-(this.baseColor.r/255))*(this.lastValues[0]/255))*(255-this.lastValues[1]));
+<span class="token prefix inserted">+</span>		var g = Math.round((1-(1-(this.baseColor.g/255))*(this.lastValues[0]/255))*(255-this.lastValues[1]));
+<span class="token prefix inserted">+</span>		var b = Math.round((1-(1-(this.baseColor.b/255))*(this.lastValues[0]/255))*(255-this.lastValues[1]));
+<span class="token prefix inserted">+</span>		this.colorfieldCurrent.css('backgroundColor','rgb(' + r + ',' + g + ',' + b + ')');
+<span class="token prefix inserted">+</span>		$('input.ui-colorpicker-rgbR', this.element)[0].value = r;
+<span class="token prefix inserted">+</span>		$('input.ui-colorpicker-rgbG', this.element)[0].value = g;
+<span class="token prefix inserted">+</span>		$('input.ui-colorpicker-rgbB', this.element)[0].value = b;
+<span class="token prefix inserted">+</span>		$('input.ui-colorpicker-hex', this.element)[0].value = (this.toHex(r) + this.toHex(g) + this.toHex(b)).toUpperCase();
+<span class="token prefix inserted">+</span>		this.currentColor = {r:r,g:g,b:b};
+<span class="token prefix inserted">+</span>	},
+<span class="token prefix inserted">+</span>	toHex: function(color){
+<span class="token prefix inserted">+</span>		color=parseInt(color).toString(16);
+<span class="token prefix inserted">+</span>		return color.length&lt;2?"0"+color:color;
+<span class="token prefix inserted">+</span>	}
+<span class="token prefix inserted">+</span>});
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>	$.extend($.ui.colorpicker.prototype, {
+<span class="token prefix deleted">-</span>		plugins: {},
+<span class="token prefix deleted">-</span>		ui: function(e) {
+<span class="token prefix deleted">-</span>			return {
+<span class="token prefix deleted">-</span>				instance: this,
+<span class="token prefix deleted">-</span>				options: this.options,
+<span class="token prefix deleted">-</span>				element: this.element,
+<span class="token prefix deleted">-</span>				rgb: this.currentColor,
+<span class="token prefix deleted">-</span>				hex: (this.toHex(this.currentColor.r) + this.toHex(this.currentColor.g) + this.toHex(this.currentColor.b)).toUpperCase()
+<span class="token prefix deleted">-</span>			};
+<span class="token prefix deleted">-</span>		},
+<span class="token prefix deleted">-</span>		propagate: function(n,e) {
+<span class="token prefix deleted">-</span>			$.ui.plugin.call(this, n, [e, this.ui()]);
+<span class="token prefix deleted">-</span>			return this.element.triggerHandler(n == "pick" ? n : "pick"+n, [e, this.ui()], this.options[n]);
+<span class="token prefix deleted">-</span>		},
+<span class="token prefix deleted">-</span>		destroy: function() {
+<span class="token prefix deleted">-</span>			if(!$.data(this.element[0], 'colorpicker')) return;
+<span class="token prefix deleted">-</span>			this.element
+<span class="token prefix deleted">-</span>				.removeClass("ui-colorpicker ui-colorpicker-disabled")
+<span class="token prefix deleted">-</span>				.removeData("colorpicker")
+<span class="token prefix deleted">-</span>				.unbind(".colorpicker");
+<span class="token prefix deleted">-</span>		},
+<span class="token prefix deleted">-</span>		enable: function() {
+<span class="token prefix deleted">-</span>			this.element.removeClass("ui-colorpicker-disabled");
+<span class="token prefix deleted">-</span>			this.options.disabled = false;
+<span class="token prefix deleted">-</span>		},
+<span class="token prefix deleted">-</span>		disable: function() {
+<span class="token prefix deleted">-</span>			this.element.addClass("ui-colorpicker-disabled");
+<span class="token prefix deleted">-</span>			this.options.disabled = true;
+<span class="token prefix deleted">-</span>		},
+<span class="token prefix deleted">-</span>		setVertColor: function(indic){
+<span class="token prefix deleted">-</span>			var n=256/6, j=256/n, C=indic, c=C%n;
+<span class="token prefix deleted">-</span>			this.baseColor = {
+<span class="token prefix deleted">-</span>				r : parseInt(C&lt;n?255:C&lt;n*2?255-c*j:C&lt;n*4?0:C&lt;n*5?c*j:255),
+<span class="token prefix deleted">-</span>				g : parseInt(C&lt;n*2?0:C&lt;n*3?c*j:C&lt;n*5?255:255-c*j),
+<span class="token prefix deleted">-</span>				b : parseInt(C&lt;n?c*j:C&lt;n*3?255:C&lt;n*4?255-c*j:0)
+<span class="token prefix deleted">-</span>			};
+<span class="token prefix deleted">-</span>			
+<span class="token prefix deleted">-</span>			$("div.ui-colorpicker-color", this.element).css('backgroundColor', 'rgb(' + this.baseColor.r + ',' + this.baseColor.g + ',' + this.baseColor.b + ')');
+<span class="token prefix deleted">-</span>		},
+<span class="token prefix deleted">-</span>		setGradientColor: function(){
+<span class="token prefix deleted">-</span>			var r = Math.round((1-(1-(this.baseColor.r/255))*(this.lastValues[0]/255))*(255-this.lastValues[1]));
+<span class="token prefix deleted">-</span>			var g = Math.round((1-(1-(this.baseColor.g/255))*(this.lastValues[0]/255))*(255-this.lastValues[1]));
+<span class="token prefix deleted">-</span>			var b = Math.round((1-(1-(this.baseColor.b/255))*(this.lastValues[0]/255))*(255-this.lastValues[1]));
+<span class="token prefix deleted">-</span>			this.colorfieldCurrent.css('backgroundColor','rgb(' + r + ',' + g + ',' + b + ')');
+<span class="token prefix deleted">-</span>			$('input.ui-colorpicker-rgbR', this.element)[0].value = r;
+<span class="token prefix deleted">-</span>			$('input.ui-colorpicker-rgbG', this.element)[0].value = g;
+<span class="token prefix deleted">-</span>			$('input.ui-colorpicker-rgbB', this.element)[0].value = b;
+<span class="token prefix deleted">-</span>			$('input.ui-colorpicker-hex', this.element)[0].value = (this.toHex(r) + this.toHex(g) + this.toHex(b)).toUpperCase();
+<span class="token prefix deleted">-</span>			this.currentColor = {r:r,g:g,b:b};
+<span class="token prefix deleted">-</span>		},
+<span class="token prefix deleted">-</span>		toHex: function(color){
+<span class="token prefix deleted">-</span>			color=parseInt(color).toString(16);
+<span class="token prefix deleted">-</span>			return color.length&lt;2?"0"+color:color;
+<span class="token prefix deleted">-</span>		}
+<span class="token prefix deleted">-</span>	});
+<span class="token prefix deleted">-</span>	
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>})(jQuery);
+</span>\ No newline at end of file</code></pre>
     </div>
   
 

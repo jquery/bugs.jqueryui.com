@@ -139,7 +139,18 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui.core.js
+===================================================================
+<span class="token coord">--- ui.core.js	(revision 847)</span>
+<span class="token coord">+++ ui.core.js	(working copy)</span>
+<span class="token coord">@@ -256,7 +256,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>		var eventName = (type == this.widgetEventPrefix
+<span class="token prefix unchanged"> </span>			? type : this.widgetEventPrefix + type);
+<span class="token prefix unchanged"> </span>		e = e  || $.event.fix({ type: eventName, target: this.element[0] });
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		return this.element.triggerHandler(eventName, [e, data], this.options[type]);
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		return this.element.triggerHandler(eventName, [e, $.extend({instance: this, options: this.options}, data)], this.options[type]);
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	}
+<span class="token prefix unchanged"> </span>};</span></code></pre>
     </div>
   
 

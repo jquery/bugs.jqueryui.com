@@ -139,7 +139,32 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: ui/i18n/ui.datepicker-et.js
+===================================================================
+<span class="token coord">--- ui/i18n/ui.datepicker-et.js	(revision 0)</span>
+<span class="token coord">+++ ui/i18n/ui.datepicker-et.js	(revision 0)</span>
+<span class="token coord">@@ -0,0 +1,21 @@</span>
+<span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>/* Estonian initialisation for the jQuery UI date picker plugin. */
+<span class="token prefix inserted">+</span>/* Written by Mart Sõmermaa (mrts.pydev at gmail com). */
+<span class="token prefix inserted">+</span>jQuery(function($){
+<span class="token prefix inserted">+</span>    $.datepicker.regional['et'] = {
+<span class="token prefix inserted">+</span>    closeText: 'Sulge',
+<span class="token prefix inserted">+</span>    prevText: 'Eelnev',
+<span class="token prefix inserted">+</span>    nextText: 'Järgnev',
+<span class="token prefix inserted">+</span>    currentText: 'Täna',
+<span class="token prefix inserted">+</span>    monthNames: ['Jaanuar','Veebruar','Märts','Aprill','Mai','Juuni',
+<span class="token prefix inserted">+</span>      'Juuli','August','September','Oktoober','November','Detsember'],
+<span class="token prefix inserted">+</span>    monthNamesShort: ['Jaan', 'Veebr', 'Märts', 'Apr', 'Mai', 'Juuni', 'Juuli', 'Aug', 'Sept', 'Okt', 'Nov', 'Dets'],
+<span class="token prefix inserted">+</span>    dayNames: ['Pühapäev', 'Esmaspäev', 'Teisipäev', 'Kolmapäev', 'Neljapäev', 'Reede', 'Laupäev'],
+<span class="token prefix inserted">+</span>    dayNamesShort: ['Pühap', 'Esmasp', 'Teisip', 'Kolmap', 'Neljap', 'Reede', 'Laup'],
+<span class="token prefix inserted">+</span>    dayNamesMin: ['P','E','T','K','N','R','L'],
+<span class="token prefix inserted">+</span>    dateFormat: 'dd.mm.yy',
+<span class="token prefix inserted">+</span>    firstDay: 1,
+<span class="token prefix inserted">+</span>    isRTL: false,
+<span class="token prefix inserted">+</span>    showMonthAfterYear: false,
+<span class="token prefix inserted">+</span>    yearSuffix: ''};
+<span class="token prefix inserted">+</span>    $.datepicker.setDefaults($.datepicker.regional['et']);
+<span class="token prefix inserted">+</span>});</span></code></pre>
     </div>
   
 

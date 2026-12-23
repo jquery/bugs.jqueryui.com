@@ -139,7 +139,107 @@
   
     <div class="attachment-preview">
       
-      <pre class="language-diff" tabindex="0"><code class="language-diff"></code></pre>
+      <pre class="language-diff" tabindex="0"><code class="language-diff">Index: trunk/ui/ui.sortable.js
+===================================================================
+<span class="token coord">--- trunk/ui/ui.sortable.js	(revision 2963)</span>
+<span class="token coord">+++ trunk/ui/ui.sortable.js	(working copy)</span>
+<span class="token coord">@@ -258,6 +258,7 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>				&amp;&amp;	this.placeholder[intersection == 1 ? "next" : "prev"]()[0] != itemElement //no useless actions that have been done before
+<span class="token prefix unchanged"> </span>				&amp;&amp;	!$.ui.contains(this.placeholder[0], itemElement) //no action if the item moved is the parent of the item checked
+<span class="token prefix unchanged"> </span>				&amp;&amp; (this.options.type == 'semi-dynamic' ? !$.ui.contains(this.element[0], itemElement) : true)
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				&amp;&amp; itemElement.parentNode == this.placeholder[0].parentNode // only rearrange items within the same container
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			) {
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>				this.direction = intersection == 1 ? "down" : "up";
+</span><span class="token coord">@@ -640,47 +641,58 @@</span>
+<span class="token unchanged"><span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>	_contactContainers: function(event) {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		// get innermost container that intersects with item
+<span class="token prefix inserted">+</span>		var innermostContainer = null, innermostIndex = null;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>		for (var i = this.containers.length - 1; i >= 0; i--){
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>			// never consider a container that's located within the item itself
+<span class="token prefix inserted">+</span>			if($.ui.contains(this.currentItem[0],this.containers[i].element[0]))continue;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>			if(this._intersectsWith(this.containers[i].containerCache)) {
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>				if(!this.containers[i].containerCache.over) {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				// if we've already found a container and it's more "inner" than this, then continue
+<span class="token prefix inserted">+</span>				if(innermostContainer &amp;&amp; $.ui.contains(this.containers[i].element[0],innermostContainer.element[0]))continue;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>					if(this.currentContainer != this.containers[i]) {
+<span class="token prefix deleted">-</span>
+<span class="token prefix deleted">-</span>						//When entering a new container, we will find the item with the least distance and append our item near it
+<span class="token prefix deleted">-</span>						var dist = 10000; var itemWithLeastDistance = null; var base = this.positionAbs[this.containers[i].floating ? 'left' : 'top'];
+<span class="token prefix deleted">-</span>						for (var j = this.items.length - 1; j >= 0; j--) {
+<span class="token prefix deleted">-</span>							if(!$.ui.contains(this.containers[i].element[0], this.items[j].item[0])) continue;
+<span class="token prefix deleted">-</span>							var cur = this.items[j][this.containers[i].floating ? 'left' : 'top'];
+<span class="token prefix deleted">-</span>							if(Math.abs(cur - base) &lt; dist) {
+<span class="token prefix deleted">-</span>								dist = Math.abs(cur - base); itemWithLeastDistance = this.items[j];
+<span class="token prefix deleted">-</span>							}
+<span class="token prefix deleted">-</span>						}
+<span class="token prefix deleted">-</span>
+<span class="token prefix deleted">-</span>						if(!itemWithLeastDistance &amp;&amp; !this.options.dropOnEmpty) //Check if dropOnEmpty is enabled
+<span class="token prefix deleted">-</span>							continue;
+<span class="token prefix deleted">-</span>
+<span class="token prefix deleted">-</span>						this.currentContainer = this.containers[i];
+<span class="token prefix deleted">-</span>						itemWithLeastDistance ? this._rearrange(event, itemWithLeastDistance, null, true) : this._rearrange(event, null, this.containers[i].element, true);
+<span class="token prefix deleted">-</span>						this._trigger("change", event, this._uiHash());
+<span class="token prefix deleted">-</span>						this.containers[i]._trigger("change", event, this._uiHash(this));
+<span class="token prefix deleted">-</span>
+<span class="token prefix deleted">-</span>						//Update the placeholder
+<span class="token prefix deleted">-</span>						this.options.placeholder.update(this.currentContainer, this.placeholder);
+<span class="token prefix deleted">-</span>
+<span class="token prefix deleted">-</span>					}
+<span class="token prefix deleted">-</span>
+<span class="token prefix deleted">-</span>					this.containers[i]._trigger("over", event, this._uiHash(this));
+<span class="token prefix deleted">-</span>					this.containers[i].containerCache.over = 1;
+<span class="token prefix deleted">-</span>				}
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				innermostContainer = this.containers[i];
+<span class="token prefix inserted">+</span>				innermostIndex = i;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>			} else {
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>				// container doesn't intersect. trigger "out" event if necessary
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>				if(this.containers[i].containerCache.over) {
+<span class="token prefix unchanged"> </span>					this.containers[i]._trigger("out", event, this._uiHash(this));
+<span class="token prefix unchanged"> </span>					this.containers[i].containerCache.over = 0;
+<span class="token prefix unchanged"> </span>				}
+<span class="token prefix unchanged"> </span>			}
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		}
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>
+</span><span class="token deleted-sign deleted"><span class="token prefix deleted">-</span>		};
+</span><span class="token inserted-sign inserted"><span class="token prefix inserted">+</span>		// if no intersecting containers found, return
+<span class="token prefix inserted">+</span>		if(!innermostContainer) return;
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>		// move the item into the container if it's not there already
+<span class="token prefix inserted">+</span>		if(this.currentContainer != this.containers[innermostIndex]) {
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>			//When entering a new container, we will find the item with the least distance and append our item near it
+<span class="token prefix inserted">+</span>			var dist = 10000; var itemWithLeastDistance = null; var base = this.positionAbs[this.containers[innermostIndex].floating ? 'left' : 'top'];
+<span class="token prefix inserted">+</span>			for (var j = this.items.length - 1; j >= 0; j--) {
+<span class="token prefix inserted">+</span>				if(!$.ui.contains(this.containers[innermostIndex].element[0], this.items[j].item[0])) continue;
+<span class="token prefix inserted">+</span>				var cur = this.items[j][this.containers[innermostIndex].floating ? 'left' : 'top'];
+<span class="token prefix inserted">+</span>				if(Math.abs(cur - base) &lt; dist) {
+<span class="token prefix inserted">+</span>					dist = Math.abs(cur - base); itemWithLeastDistance = this.items[j];
+<span class="token prefix inserted">+</span>				}
+<span class="token prefix inserted">+</span>			}
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>			if(!itemWithLeastDistance &amp;&amp; !this.options.dropOnEmpty) //Check if dropOnEmpty is enabled
+<span class="token prefix inserted">+</span>				return;
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>			this.currentContainer = this.containers[innermostIndex];
+<span class="token prefix inserted">+</span>			itemWithLeastDistance ? this._rearrange(event, itemWithLeastDistance, null, true) : this._rearrange(event, null, this.containers[innermostIndex].element, true);
+<span class="token prefix inserted">+</span>			this._trigger("change", event, this._uiHash());
+<span class="token prefix inserted">+</span>			this.containers[innermostIndex]._trigger("change", event, this._uiHash(this));
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>			//Update the placeholder
+<span class="token prefix inserted">+</span>			this.options.placeholder.update(this.currentContainer, this.placeholder);
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>		}
+<span class="token prefix inserted">+</span>
+<span class="token prefix inserted">+</span>		this.containers[innermostIndex]._trigger("over", event, this._uiHash(this));
+<span class="token prefix inserted">+</span>		this.containers[innermostIndex].containerCache.over = 1;
+</span><span class="token unchanged"><span class="token prefix unchanged"> </span>	},
+<span class="token prefix unchanged"> </span>
+<span class="token prefix unchanged"> </span>	_createHelper: function(event) {</span></code></pre>
     </div>
   
 
