@@ -38,10 +38,10 @@
   },
   "homepage": "https://github.com/jquery/bugs.jqueryui.com#readme",
   "devDependencies": {
-    "@11ty/eleventy": "4.0.0-alpha.6",
+    "@11ty/eleventy": "4.0.0-alpha.13",
     "@11ty/eleventy-img": "^6.0.4",
     "@11ty/eleventy-navigation": "^1.0.5",
-    "@11ty/eleventy-plugin-bundle": "^4.0.2",
+    "@11ty/eleventy-plugin-bundle": "^4.1.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "clean-css": "^5.3.3",
     "cross-env": "^10.1.0",
