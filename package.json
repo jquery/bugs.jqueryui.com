@@ -31,7 +31,7 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">=14"
+    "node": ">=24"
   },
   "bugs": {
     "url": "https://github.com/jquery/bugs.jqueryui.com/issues"
@@ -39,7 +39,7 @@
   "homepage": "https://github.com/jquery/bugs.jqueryui.com#readme",
   "devDependencies": {
     "@11ty/eleventy": "4.0.0-alpha.13",
-    "@11ty/eleventy-img": "^6.0.4",
+    "@11ty/eleventy-img": "^7.1.1",
     "@11ty/eleventy-navigation": "^1.0.5",
     "@11ty/eleventy-plugin-bundle": "^4.1.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
@@ -47,14 +47,11 @@
     "cross-env": "^10.1.0",
     "eleventy-favicon": "^1.1.3",
     "luxon": "^3.7.2",
-    "pagefind": "^1.5.2",
-    "prettier": "^3.9.6",
-    "rimraf": "^6.1.3"
+    "pagefind": "^1.6.0",
+    "prettier": "^3.10.3",
+    "rimraf": "^6.1.6"
   },
   "overrides": {
-    "sharp": "^0.32.1"
-  },
-  "allowScripts": {
-    "sharp@0.32.6": true
+    "sharp": "^0.35.6"
   }
 }
